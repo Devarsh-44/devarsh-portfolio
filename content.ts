@@ -157,7 +157,7 @@ export const projects: Project[] = [
     tier: "featured",
     stack: ["Python", "FastF1", "OpenF1", "pandas", "FastAPI", "React", "TypeScript", "d3", "GitHub Actions"],
     points: [
-      "Eight seasons of Formula 1 timing data, 172,337 laps from 157 races, turned into race traces, tyre strategies and a strategy lab where you can re-run a race on different tyres. Each new race is added automatically the morning after it's run.",
+      "Eight seasons of Formula 1 timing data, 175,574 laps from 160 races, turned into race traces, tyre strategies and a strategy lab where you can re-run a race on different tyres. Each new race is added automatically the morning after it's run.",
       "The pipeline found 27,986 duplicated laps in the original export, removed them, and cross-checked 94,490 lap times against the raw timing feed.",
       "I designed it in Figma in a light paper theme and a dark pit wall theme, then built the site in React with hand-built SVG charts.",
     ],
@@ -351,13 +351,13 @@ export const caseStudies: CaseStudy[] = [
     client: "Self-initiated",
     deliverables: ["Data pipeline", "Pace model", "Figma screens", "React site"],
     metrics: [
-      { label: "Laps analysed", value: "172,337" },
-      { label: "Races", value: "157" },
+      { label: "Laps analysed", value: "175,574" },
+      { label: "Races", value: "160" },
       { label: "Duplicates removed", value: "27,986" },
-      { label: "Race models", value: "151" },
+      { label: "Race models", value: "154" },
     ],
     summary: [
-      "Race traces, tyre strategies and a strategy lab built from 172,337 real timing laps across the 2019 to 2026 seasons, with each new race added the morning after it's run.",
+      "Race traces, tyre strategies and a strategy lab built from 175,574 real timing laps across the 2019 to 2026 seasons, with each new race added the morning after it's run.",
       "The pipeline removes 27,986 duplicated laps and checks 94,490 lap times against the raw timing feed. Every one matches.",
       "Each race gets its own pace model: one equation whose median error on held-out laps is 0.46 seconds.",
     ],
@@ -450,7 +450,7 @@ export const studyIndex = {
     },
     ri360: {
       src: "/images/ri360/overview-paper.jpg",
-      alt: "RI360 overview page in the paper theme: the headline 172,337 laps, one pit wall.",
+      alt: "RI360 overview page in the paper theme: the headline 175,574 laps, one pit wall.",
     },
     "safal-vidyalaya": {
       src: "/images/safal/after-home.jpg",
@@ -512,7 +512,7 @@ export const footer = {
 
 /**
  * Theme slider on the RI360 card and case study. Screenshots are in
- * public/images/ri360, captured from ri360.vercel.app in November 2026.
+ * public/images/ri360, captured from ri360.vercel.app in November 2026; overview, findings, races, stories, seasons and method retaken 10 Dec 2026.
  * DRAFT: labels and alt text written for Devarsh to edit.
  */
 export const ri360Compare = {
@@ -521,14 +521,14 @@ export const ri360Compare = {
   tabsLabel: "Choose which RI360 page to compare",
   before: "Paper",
   after: "Pit wall",
-  caption: "Drag to switch theme · live site, Nov 2026",
+  caption: "Drag to switch theme · live site, Dec 2026",
   pairs: [
     {
       id: "overview",
       tab: "Overview",
       before: {
         src: "/images/ri360/overview-paper.jpg",
-        alt: "RI360 overview page in the light paper theme: the headline 172,337 laps, one pit wall, beside a race trace chart.",
+        alt: "RI360 overview page in the light paper theme: the headline 175,574 laps, one pit wall, beside a race trace chart.",
       },
       after: {
         src: "/images/ri360/overview-pit.jpg",
@@ -574,7 +574,7 @@ export const ri360Study = {
   meta: {
     title: "RI360 F1 race analysis site · Case study · Devarsh Kotak",
     description:
-      "How I built RI360: a data pipeline, a pace model and a website that turn 172,337 Formula 1 laps into race traces and a strategy lab, updated after every race. Includes the data problem I found and a model you can try.",
+      "How I built RI360: a data pipeline, a pace model and a website that turn 175,574 Formula 1 laps into race traces and a strategy lab, updated after every race. Includes the data problem I found and a model you can try.",
   },
   crumb: "ri360",
   crumbParent: "case-studies",
@@ -597,9 +597,9 @@ export const ri360Study = {
       { label: "Status", value: "Live · Android app in 2027" },
     ],
     stats: [
-      { n: "172,337", d: "laps analysed" },
-      { n: "157", d: "races, 2019 to 2026" },
-      { n: "151", d: "race models fitted" },
+      { n: "175,574", d: "laps analysed" },
+      { n: "160", d: "races, 2019 to 2026" },
+      { n: "154", d: "race models fitted" },
       { n: "100%", d: "of checked lap times match the raw feed" },
     ],
   },
@@ -629,13 +629,13 @@ export const ri360Study = {
       {
         n: "96,223",
         label: "real laps left after removing them",
-        body: "I also rebuilt 612 missing tyre ages and kept 368 laps with an unknown tyre out of the tyre analysis.",
+        body: "I also rebuilt 612 missing tyre ages and kept 593 laps with an unknown tyre out of the tyre analysis.",
         share: 77.5,
       },
       {
         n: "94,490",
         label: "lap times checked against the raw timing feed",
-        body: "Every one of them matches to the millisecond. Only then did I build charts on top. With the 2024 to 2026 races added, the clean table now holds 172,337 laps.",
+        body: "Every one of them matches to the millisecond. Only then did I build charts on top. With the 2024 to 2026 races added, the clean table now holds 175,574 laps.",
         share: 76.1,
       },
     ],
@@ -650,7 +650,7 @@ export const ri360Study = {
       {
         title: "One equation instead of a black box",
         problem: "The first version used a Random Forest. It could not explain a prediction, and it had learned from the duplicated laps.",
-        decision: "Each race now gets one fitted equation: lap time = driver + fuel × laps left + tyre compound + wear × tyre age. Its median error on laps held out from training is 0.46 seconds, across 151 races.",
+        decision: "Each race now gets one fitted equation: lap time = driver + fuel × laps left + tyre compound + wear × tyre age. Its median error on laps held out from training is 0.46 seconds, across 154 races.",
         cost: "It treats tyre wear as a straight line, and six races get no model at all.",
       },
       {
@@ -662,7 +662,7 @@ export const ri360Study = {
       {
         title: "Grade every model in public",
         problem: "A model that fits one race well can fit another badly, and a chart hides that.",
-        decision: "Every fit carries a grade. 116 races have a wear rate per tyre, 16 share one rate, 9 are marked weak and 10 are mixed wet-and-dry races. The Method page lists what the model does not know.",
+        decision: "Every fit carries a grade. 117 races have a wear rate per tyre, 16 share one rate, 10 are marked weak and 11 are mixed wet-and-dry races. The Method page lists what the model does not know.",
         cost: "Some races show less than others, on purpose.",
       },
       {
@@ -729,16 +729,16 @@ export const ri360Study = {
       {
         id: "races",
         tab: "Races",
-        body: "All 157 races as cards, with the winner, the winning strategy and the fastest lap. Each season sits in a 3D cover-flow deck you move through by scrolling, swiping or with the arrow keys, and a search finds any race across every season. A grid view is one click away.",
+        body: "All 160 races as cards, with the winner, the winning strategy and the fastest lap. Each season sits in a 3D cover-flow deck you move through by scrolling, swiping or with the arrow keys, and a search finds any race across every season. A grid view is one click away.",
         src: "/images/ri360/races-paper.jpg",
-        alt: "RI360 races page: the 2026 season as a cover-flow deck of race cards, with the Belgian Grand Prix at the front, a search box above and a Deck or Grid switch.",
+        alt: "RI360 races page: the 2026 season, all 23 races, as a cover-flow deck of race cards, with the Belgian Grand Prix at the front, a search box above and a Deck or Grid switch.",
       },
       {
         id: "stories",
         tab: "Stories",
         body: "Every race told in six cards: the winner, the biggest climb, the strategy call, the fastest car and the conditions. The newest race is always first.",
         src: "/images/ri360/stories-paper.jpg",
-        alt: "RI360 stories page: the latest race, the 2026 São Paulo Grand Prix, above rows of race story badges for each season.",
+        alt: "RI360 stories page: the latest race, the 2026 Abu Dhabi Grand Prix, above rows of race story badges for each season.",
       },
       {
         id: "race",
