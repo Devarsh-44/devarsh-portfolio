@@ -325,7 +325,7 @@ export default async function Image() {
                     lineHeight: 1.1,
                   }}
                 >
-                  175,574 LAPS. ONE PIT WALL.
+                  175,606 LAPS. ONE PIT WALL.
                 </div>
                 <div
                   style={{
@@ -399,7 +399,7 @@ export default async function Image() {
                 }}
               >
                 {[
-                  { n: "175,574", l: "Laps" },
+                  { n: "175,606", l: "Laps" },
                   { n: "160", l: "Grands Prix" },
                   { n: "0.00", l: "CLS" },
                   { n: "100", l: "Lighthouse" },

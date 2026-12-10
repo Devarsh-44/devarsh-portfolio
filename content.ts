@@ -157,7 +157,7 @@ export const projects: Project[] = [
     tier: "featured",
     stack: ["Python", "FastF1", "OpenF1", "pandas", "FastAPI", "React", "TypeScript", "d3", "GitHub Actions"],
     points: [
-      "Eight seasons of Formula 1 timing data, 175,574 laps from 160 races, turned into race traces, tyre strategies and a strategy lab where you can re-run a race on different tyres. Each new race is added automatically the morning after it's run.",
+      "Eight seasons of Formula 1 timing data, 175,606 laps from 160 races, turned into race traces, tyre strategies and a strategy lab where you can re-run a race on different tyres. Each new race is added automatically the morning after it's run.",
       "The pipeline found 27,986 duplicated laps in the original export, removed them, and cross-checked 94,490 lap times against the raw timing feed.",
       "I designed it in Figma in a light paper theme and a dark pit wall theme, then built the site in React with hand-built SVG charts.",
     ],
@@ -351,13 +351,13 @@ export const caseStudies: CaseStudy[] = [
     client: "Self-initiated",
     deliverables: ["Data pipeline", "Pace model", "Figma screens", "React site"],
     metrics: [
-      { label: "Laps analysed", value: "175,574" },
+      { label: "Laps analysed", value: "175,606" },
       { label: "Races", value: "160" },
       { label: "Duplicates removed", value: "27,986" },
       { label: "Race models", value: "154" },
     ],
     summary: [
-      "Race traces, tyre strategies and a strategy lab built from 175,574 real timing laps across the 2019 to 2026 seasons, with each new race added the morning after it's run.",
+      "Race traces, tyre strategies and a strategy lab built from 175,606 real timing laps across the 2019 to 2026 seasons, with each new race added the morning after it's run.",
       "The pipeline removes 27,986 duplicated laps and checks 94,490 lap times against the raw timing feed. Every one matches.",
       "Each race gets its own pace model: one equation whose median error on held-out laps is 0.46 seconds.",
     ],
@@ -450,7 +450,7 @@ export const studyIndex = {
     },
     ri360: {
       src: "/images/ri360/overview-paper.jpg",
-      alt: "RI360 overview page in the paper theme: the headline 175,574 laps, one pit wall.",
+      alt: "RI360 overview page in the paper theme: the headline 175,606 laps, one pit wall.",
     },
     "safal-vidyalaya": {
       src: "/images/safal/after-home.jpg",
@@ -528,7 +528,7 @@ export const ri360Compare = {
       tab: "Overview",
       before: {
         src: "/images/ri360/overview-paper.jpg",
-        alt: "RI360 overview page in the light paper theme: the headline 175,574 laps, one pit wall, beside a race trace chart.",
+        alt: "RI360 overview page in the light paper theme: the headline 175,606 laps, one pit wall, beside a race trace chart.",
       },
       after: {
         src: "/images/ri360/overview-pit.jpg",
@@ -574,7 +574,7 @@ export const ri360Study = {
   meta: {
     title: "RI360 F1 race analysis site · Case study · Devarsh Kotak",
     description:
-      "How I built RI360: a data pipeline, a pace model and a website that turn 175,574 Formula 1 laps into race traces and a strategy lab, updated after every race. Includes the data problem I found and a model you can try.",
+      "How I built RI360: a data pipeline, a pace model and a website that turn 175,606 Formula 1 laps into race traces and a strategy lab, updated after every race. Includes the data problem I found and a model you can try.",
   },
   crumb: "ri360",
   crumbParent: "case-studies",
@@ -597,7 +597,7 @@ export const ri360Study = {
       { label: "Status", value: "Live · Android app in 2027" },
     ],
     stats: [
-      { n: "175,574", d: "laps analysed" },
+      { n: "175,606", d: "laps analysed" },
       { n: "160", d: "races, 2019 to 2026" },
       { n: "154", d: "race models fitted" },
       { n: "100%", d: "of checked lap times match the raw feed" },
@@ -629,13 +629,13 @@ export const ri360Study = {
       {
         n: "96,223",
         label: "real laps left after removing them",
-        body: "I also rebuilt 612 missing tyre ages and kept 593 laps with an unknown tyre out of the tyre analysis.",
+        body: "I also rebuilt 612 missing tyre ages and kept 370 laps with an unknown tyre out of the tyre analysis.",
         share: 77.5,
       },
       {
         n: "94,490",
         label: "lap times checked against the raw timing feed",
-        body: "Every one of them matches to the millisecond. Only then did I build charts on top. With the 2024 to 2026 races added, the clean table now holds 175,574 laps.",
+        body: "Every one of them matches to the millisecond. Only then did I build charts on top. With the 2024 to 2026 races added, the clean table now holds 175,606 laps.",
         share: 76.1,
       },
     ],
@@ -662,7 +662,7 @@ export const ri360Study = {
       {
         title: "Grade every model in public",
         problem: "A model that fits one race well can fit another badly, and a chart hides that.",
-        decision: "Every fit carries a grade. 117 races have a wear rate per tyre, 16 share one rate, 10 are marked weak and 11 are mixed wet-and-dry races. The Method page lists what the model does not know.",
+        decision: "Every fit carries a grade. 119 races have a wear rate per tyre, 16 share one rate, 10 are marked weak and 9 are mixed wet-and-dry races. The Method page lists what the model does not know.",
         cost: "Some races show less than others, on purpose.",
       },
       {
