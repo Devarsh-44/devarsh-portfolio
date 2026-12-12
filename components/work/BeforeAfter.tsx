@@ -17,6 +17,8 @@ export type BeforeAfterCopy = {
 /**
  * Before/after comparison: drag (or use the arrow keys) to wipe between two
  * screenshots. Without JavaScript it stays as a 50/50 split of the first pair.
+ * Phones get a square frame cropped to the top-left of the desktop captures,
+ * so the headline reads at about 1.6x instead of a shrunken full page.
  */
 export function BeforeAfter({
   copy,
@@ -31,11 +33,11 @@ export function BeforeAfter({
   const [pos, setPos] = useState(50);
   const [index, setIndex] = useState(0);
   const pair = copy.pairs[index];
-  const chip = "absolute top-2 rounded bg-ink px-2 py-0.5 font-mono text-[0.7rem] uppercase tracking-wider text-paper";
+  const chip = "absolute top-2 rounded bg-ink px-2 py-0.5 font-mono text-xs uppercase tracking-wider text-paper";
 
   return (
     <figure className={`flex flex-col justify-center gap-3 ${className}`}>
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border-2 border-ink/20 bg-paper">
+      <div className="relative aspect-square w-full overflow-hidden sm:aspect-[16/10] rounded-xl border-2 border-ink/20 bg-paper">
         <input
           type="range"
           min={0}
@@ -45,9 +47,9 @@ export function BeforeAfter({
           aria-label={copy.sliderLabel}
           className="peer absolute inset-0 z-10 size-full cursor-ew-resize touch-pan-y opacity-0"
         />
-        <Image src={pair.before.src} alt={pair.before.alt} fill sizes={sizes} className="object-cover object-top" />
+        <Image src={pair.before.src} alt={pair.before.alt} fill sizes={sizes} className="object-cover object-left-top sm:object-top" />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
-          <Image src={pair.after.src} alt={pair.after.alt} fill sizes={sizes} className="object-cover object-top" />
+          <Image src={pair.after.src} alt={pair.after.alt} fill sizes={sizes} className="object-cover object-left-top sm:object-top" />
         </div>
         <span className={`${chip} left-2`}>{copy.before}</span>
         <span className={`${chip} right-2`}>{copy.after}</span>
@@ -78,7 +80,7 @@ export function BeforeAfter({
             </button>
           ))}
         </div>
-        <span className="font-mono text-[0.7rem] text-ink-soft">{copy.caption}</span>
+        <span className="font-mono text-xs text-ink-soft">{copy.caption}</span>
       </figcaption>
     </figure>
   );
