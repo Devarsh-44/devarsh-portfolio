@@ -24,7 +24,7 @@ export function DrawnUnderline({ className = "" }: { className?: string }) {
         initial={reduce ? false : { pathLength: 0 }}
         whileInView={{ pathLength: 1 }}
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.9, delay: 0.15, ease: [0.65, 0, 0.35, 1] }}
+        transition={{ duration: 0.9, delay: 0.55, ease: [0.65, 0, 0.35, 1] }}
       />
     </svg>
   );

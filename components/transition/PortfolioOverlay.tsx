@@ -42,7 +42,7 @@ export function PortfolioOverlay({ phase }: { phase: Phase }) {
 
       {/* 2. Main dark canvas grid surface */}
       <motion.div
-        className="bg-canvas-grid absolute inset-0 flex flex-col items-center justify-center"
+        className="absolute inset-0 flex flex-col items-center justify-center bg-canvas"
         initial={{ clipPath: OFF_LEFT }}
         animate={clip}
         transition={{

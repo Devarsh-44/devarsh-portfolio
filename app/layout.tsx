@@ -1,27 +1,39 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Dela_Gothic_One, Space_Mono, Unbounded } from "next/font/google";
 import Script from "next/script";
+import { InkTrail } from "@/components/flow/InkTrail";
 import { PageTransition } from "@/components/transition/PageTransition";
 import { site } from "@/content";
 import "./globals.css";
 
-const fraunces = Fraunces({
+// Headings and taglines: wide geometric sans, a relative of the hero wordmark.
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  variable: "--font-unbounded",
+  display: "swap",
+});
+
+// Body text.
+const archivo = Archivo({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-fraunces",
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const geist = Geist({
+// Display face for the hero wordmark only.
+const dela = Dela_Gothic_One({
   subsets: ["latin"],
-  variable: "--font-geist",
+  weight: "400",
+  variable: "--font-dela",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+// Labels and telemetry-style details.
+const spaceMono = Space_Mono({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
   display: "swap",
 });
 
@@ -67,14 +79,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`}
+      className={`${unbounded.variable} ${archivo.variable} ${spaceMono.variable} ${dela.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <body className="bg-canvas-grid antialiased" suppressHydrationWarning>
+      <body className="desk-ground antialiased" suppressHydrationWarning>
         <Script id="dk-intro-gate" strategy="beforeInteractive">
           {introGate}
         </Script>
+        <InkTrail />
         <PageTransition>{children}</PageTransition>
       </body>
     </html>

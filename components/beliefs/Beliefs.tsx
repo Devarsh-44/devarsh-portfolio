@@ -1,15 +1,13 @@
 import { beliefs } from "@/content";
-import { MonoLabel } from "@/components/ui/MonoLabel";
-import { DrawnUnderline } from "@/components/ui/DrawnUnderline";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ScatterNotes } from "./ScatterNotes";
 
+/** Beliefs: the notes that drop onto the page. The page turns to paper here. */
 export function Beliefs() {
   return (
-    <section id="beliefs" className="overflow-x-clip px-4 pb-44 pt-20 sm:px-8 sm:pt-28">
-      <div className="mx-auto max-w-5xl text-center">
-        <MonoLabel className="text-accent">{beliefs.eyebrow}</MonoLabel>
-        <h2 className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">{beliefs.heading}</h2>
-          <DrawnUnderline className="mx-auto" />
+    <section id="beliefs" className="overflow-x-clip px-4 pb-40 pt-24 sm:px-8 sm:pt-32 lg:pt-36">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader index={4} eyebrow={beliefs.eyebrow} heading={beliefs.heading} />
       </div>
 
       <div className="mt-16">

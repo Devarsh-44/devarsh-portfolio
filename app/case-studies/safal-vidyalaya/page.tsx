@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
+import { StudyClosing } from "@/components/case-study/StudyClosing";
+import { StudyHead } from "@/components/case-study/StudyHead";
 import { StudyHeader } from "@/components/case-study/StudyHeader";
+import { ScrollThread } from "@/components/flow/ScrollThread";
 import { TransitionLink } from "@/components/transition/TransitionLink";
 import { DrawnUnderline } from "@/components/ui/DrawnUnderline";
 import { Footer } from "@/components/ui/Footer";
-import { MonoLabel } from "@/components/ui/MonoLabel";
 import { BeforeAfter } from "@/components/work/BeforeAfter";
 import { contact, projects, safalCompare, safalStudy as s, site } from "@/content";
 
@@ -21,20 +23,9 @@ export const metadata: Metadata = {
 };
 
 const demo = projects.find((p) => p.slug === "safal-vidyalaya")?.link?.href ?? "#";
-const wrap = "mx-auto max-w-5xl px-4 sm:px-8";
-const sheet = "rounded-2xl border-2 border-accent bg-paper-grid p-5 text-ink sm:p-7";
+const wrap = "mx-auto max-w-6xl px-4 sm:px-8";
+const sheet = "rounded-[22px] bg-paper p-5 text-ink shadow-2xl shadow-black/40 sm:p-7";
 const sizes = "(min-width: 1024px) 460px, 100vw";
-
-function Head({ eyebrow, heading, intro }: { eyebrow: string; heading: string; intro: string }) {
-  return (
-    <div className="max-w-2xl">
-      <MonoLabel className="text-accent">{eyebrow}</MonoLabel>
-      <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">{heading}</h2>
-      <DrawnUnderline />
-      <p className="mt-5 leading-relaxed text-chalk-muted">{intro}</p>
-    </div>
-  );
-}
 
 function Shot({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
@@ -51,16 +42,15 @@ function Label({ children }: { children: ReactNode }) {
 /** Safal Vidyalaya case study: audit of the old site, five decisions, phone comparison and honest status. */
 export default function SafalCaseStudyPage() {
   return (
-    <div className="min-h-screen bg-canvas text-chalk">
+    <div className="min-h-screen text-chalk">
       <StudyHeader parent={s.crumbParent} current={s.crumb} />
 
-      <main>
-        <section className="cutting-mat relative overflow-x-clip border-b border-chalk/15">
-          <div className="ruler-x" aria-hidden />
+      <main className="relative overflow-x-clip">
+        <ScrollThread />
+        <section className="relative overflow-x-clip">
           <div className={`${wrap} pb-16 pt-14 sm:pb-20 sm:pt-20`}>
             <div className="max-w-3xl">
-              <MonoLabel className="text-accent">{s.hero.eyebrow}</MonoLabel>
-              <h1 className="mt-3 font-serif text-4xl leading-tight sm:text-6xl">{s.hero.heading}</h1>
+              <h1 className="font-serif text-4xl leading-tight sm:text-6xl">{s.hero.heading}</h1>
               <DrawnUnderline className="w-52" />
               <p className="mt-6 text-base leading-relaxed text-chalk-muted sm:text-lg">{s.hero.lead}</p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -91,15 +81,15 @@ export default function SafalCaseStudyPage() {
           </div>
         </section>
 
-        <section id="compare" className={`${wrap} scroll-mt-16 py-16 sm:py-24`}>
-          <Head {...s.compare} />
+        <section id="compare" className={`${wrap} scroll-mt-16 py-20 sm:py-28`}>
+          <StudyHead n={1} {...s.compare} />
           <div className={`${sheet} mt-10`}>
             <BeforeAfter copy={safalCompare} sizes="(min-width: 1024px) 940px, 100vw" />
           </div>
         </section>
 
-        <section className={`${wrap} pb-16 sm:pb-24`}>
-          <Head {...s.audit} />
+        <section className={`${wrap} py-20 sm:py-28`}>
+          <StudyHead n={2} {...s.audit} />
           <ol className="mt-10 grid gap-5 md:grid-cols-2">
             {s.audit.items.map((item, i) => (
               <li key={item.title} className={`${sheet} flex flex-col gap-4`}>
@@ -114,8 +104,8 @@ export default function SafalCaseStudyPage() {
           </ol>
         </section>
 
-        <section className={`${wrap} pb-16 sm:pb-24`}>
-          <Head {...s.decisions} />
+        <section className={`${wrap} py-20 sm:py-28`}>
+          <StudyHead n={3} {...s.decisions} />
           <ol className="mt-10 space-y-5">
             {s.decisions.items.map((d, i) => (
               <li key={d.title} className={`${sheet} grid gap-6 ${d.image ? "lg:grid-cols-2 lg:items-center" : ""}`}>
@@ -139,10 +129,8 @@ export default function SafalCaseStudyPage() {
           </ol>
         </section>
 
-        <section className={`${wrap} pb-16 sm:pb-24`}>
-          <MonoLabel className="text-accent">{s.phones.eyebrow}</MonoLabel>
-          <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">{s.phones.heading}</h2>
-          <DrawnUnderline />
+        <section className={`${wrap} py-20 sm:py-28`}>
+          <StudyHead n={4} eyebrow={s.phones.eyebrow} heading={s.phones.heading} />
           <div className={`${sheet} mt-10 grid grid-cols-2 gap-4 sm:gap-10 sm:px-16`}>
             {[s.phones.before, s.phones.after].map((p) => (
               <figure key={p.label} className="mx-auto w-full max-w-64">
@@ -155,8 +143,8 @@ export default function SafalCaseStudyPage() {
           </div>
         </section>
 
-        <section className={`${wrap} pb-16 sm:pb-24`}>
-          <Head {...s.status} />
+        <section className={`${wrap} py-20 sm:py-28`}>
+          <StudyHead n={5} {...s.status} />
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {[
               { label: s.status.doneLabel, items: s.status.done, mark: "✓" },
@@ -177,26 +165,7 @@ export default function SafalCaseStudyPage() {
           </div>
         </section>
 
-        <section className={`${wrap} pb-24`}>
-          <div className="rounded-2xl border border-chalk/15 bg-canvas-grid p-8 sm:p-12">
-            <h2 className="max-w-xl font-serif text-3xl leading-tight sm:text-4xl">{s.cta.heading}</h2>
-            <p className="mt-3 text-chalk-muted">{s.cta.body}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href={`mailto:${contact.email}?subject=${encodeURIComponent(s.cta.subject)}`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-mono text-sm font-medium text-ink"
-              >
-                {s.cta.primary} <span aria-hidden>→</span>
-              </a>
-              <TransitionLink
-                href="/case-studies"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-chalk/30 px-5 font-mono text-sm text-chalk hover:border-chalk"
-              >
-                <span aria-hidden>←</span> {s.cta.back}
-              </TransitionLink>
-            </div>
-          </div>
-        </section>
+        <StudyClosing subject={s.cta.subject} back={s.cta.back} />
       </main>
 
       <Footer />

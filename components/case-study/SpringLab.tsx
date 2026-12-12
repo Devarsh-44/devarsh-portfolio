@@ -99,7 +99,7 @@ export function SpringLab({ copy }: { copy: Copy }) {
               {copy.flick}
             </button>
           </div>
-          <div className="relative mt-3 flex h-36 items-center justify-center overflow-hidden rounded-lg border border-chalk/15 bg-canvas-grid">
+          <div className="relative mt-3 flex h-36 items-center justify-center overflow-hidden rounded-lg border border-chalk/15 bg-canvas">
             <div aria-hidden className="absolute inset-y-0 left-1/2 border-l border-dashed border-chalk/25" />
             <motion.div
               key={flick}

@@ -4,7 +4,7 @@ import { contact, footer, studio } from "@/content";
 export function Footer() {
   return (
     <footer className="border-t border-canvas-grid px-4 py-8 sm:px-8">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-3 font-mono text-xs text-chalk-muted">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 font-mono text-xs text-chalk-muted">
         <p>
           © {new Date().getFullYear()} · {footer.line}
         </p>

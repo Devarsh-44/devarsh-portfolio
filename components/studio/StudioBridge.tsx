@@ -4,6 +4,7 @@ import { site, studio, studioBridge } from "@/content";
 import { BeamSweep } from "@/components/ui/BeamSweep";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { TiltCard } from "@/components/hero/TiltCard";
+import { Reveal } from "@/components/ui/Reveal";
 
 /**
  * Portal card to the RCintel studio. The only place on the portfolio that uses
@@ -11,10 +12,11 @@ import { TiltCard } from "@/components/hero/TiltCard";
  */
 export function StudioBridge() {
   return (
-    <section id="studio" className="px-4 py-24 sm:px-8 sm:py-32">
+    <section id="studio" className="px-4 py-24 sm:px-8 sm:py-32 lg:py-36">
+      <Reveal y={40} className="mx-auto max-w-6xl">
       <TiltCard
         max={1.6}
-        className="relative mx-auto max-w-5xl overflow-hidden rounded-[28px] border border-studio/50 bg-studio-night text-studio-white shadow-[0_0_0_1px_rgb(115_147_179/0.15),0_0_70px_-18px_rgb(115_147_179/0.55),0_30px_80px_-24px_rgb(0_0_0/0.9)]"
+        className="relative overflow-hidden rounded-[28px] border border-studio/50 bg-studio-night text-studio-white shadow-[0_0_0_1px_rgb(115_147_179/0.15),0_0_70px_-18px_rgb(115_147_179/0.55),0_30px_80px_-24px_rgb(0_0_0/0.9)]"
       >
         <div
           aria-hidden
@@ -57,9 +59,7 @@ export function StudioBridge() {
                     <span key={i} style={{ "--i": i } as CSSProperties} />
                   ))}
                 </div>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-studio-300">
-                  {studioBridge.eyebrow} · {studio.status}
-                </p>
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-studio-300">{studio.status}</p>
               </div>
 
               <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
@@ -91,12 +91,12 @@ export function StudioBridge() {
                   Read Case Study
                   <span aria-hidden>↗</span>
                 </TransitionLink>
-                <p className="font-mono text-xs text-studio-300">{studioBridge.ctaNote}</p>
               </div>
             </div>
           </div>
         </div>
       </TiltCard>
+      </Reveal>
     </section>
   );
 }

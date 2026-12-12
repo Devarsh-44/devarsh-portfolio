@@ -27,10 +27,10 @@ export const contact = {
 
 export const studio = {
   name: "RCintel",
-  // The studio site is not live yet, so links point at the coming-soon page
-  // inside this site. At launch, set href to the liveUrl value.
-  href: "/rcintel",
-  liveUrl: "https://rcintel.com",
+  // Every RCintel link (nav pill, Studio Bridge, footer) goes to the live
+  // studio site. The in-site /rcintel coming-soon page stays but is unlinked.
+  href: "https://rcintel.vercel.app",
+  liveUrl: "https://rcintel.vercel.app",
   pill: "Studio",
   descriptor: "Design Studio",
   tagline: "Product, Brand & Motorsport/HMI Studio",
@@ -76,6 +76,16 @@ export const hero = {
     "You brief one person, and I take the project from the first sketch to the live product. Nothing gets lost between design and code, because the same hands do both.",
   primaryCta: "See the work",
   secondaryCta: "Start a project",
+  // DRAFT: giant hero word and photo alt text.
+  wordmark: "DEVARSH",
+  // The hero illustration (from an RCintel poster, recoloured to the
+  // portfolio palette and cut out along its own ink line), in four small
+  // poses placed across the letters. Decorative: the h1 carries the name.
+  figures: {
+    sit: { src: "/images/fig-sit.webp", width: 422, height: 900 },
+    peek: { src: "/images/fig-peek.webp", width: 778, height: 900 },
+    head: { src: "/images/fig-head.webp", width: 475, height: 520 },
+  },
 };
 
 export const about = {
@@ -146,6 +156,8 @@ export type Project = {
   /** In-site case study for this project, shown as a second link on featured cards. */
   study?: string;
   image: string;
+  /** A real screenshot to show instead of a drawn visual. */
+  shot?: { src: string; alt: string };
 };
 
 export const projects: Project[] = [
@@ -169,6 +181,32 @@ export const projects: Project[] = [
     },
     study: "/case-studies/ri360",
     image: "ri360-preview",
+  },
+  {
+    // DRAFT: written from the Tessra case study on the RCintel studio site
+    // (rcintel.vercel.app/work/tessra) and the live concept site, 2026-12-12.
+    slug: "tessra",
+    title: "Tessra",
+    kicker: "Product concept: event badge and lead system",
+    tier: "featured",
+    stack: ["Next.js", "TypeScript", "SVG drawings", "Design tokens", "Figma"],
+    points: [
+      "Tessra began as a sketch of a programmable event badge. Research into what exhibitors already pay turned it into a consent-first lead system for trade shows, with the badge as an option.",
+      "A design review of the hardware sketch fixed 9 of 10 issues before any board was made. The badge screen is designed for 240 × 320 pixels, read from about two metres, with text at 7 : 1 contrast or more.",
+      "One token file drives the badge screens, the exhibitor dashboard and the website.",
+    ],
+    note: "A self-initiated concept by RCintel, not a commercial product.",
+    link: {
+      label: "tessra-badge.vercel.app",
+      href: "https://tessra-badge.vercel.app/",
+      cta: "Open the live site",
+    },
+    study: "/case-studies/tessra",
+    image: "tessra-preview",
+    shot: {
+      src: "/images/tessra/home.webp",
+      alt: "The Tessra concept site: the wordmark with a badge as its T, drawn hardware parts above it, and the line Every handshake counts.",
+    },
   },
   {
     slug: "safal-vidyalaya",
@@ -256,6 +294,36 @@ export const safalCompare = {
   ],
 };
 
+/**
+ * The case studies index page (/case-studies). Copy moved out of the page.
+ * Known debt: the "Standard: WCAG AAA & Precision" fact is in neither source;
+ * kept as it was, for Devarsh to confirm or remove.
+ */
+export const caseStudiesPage = {
+  crumb: "case-studies",
+  backdrop: "CASE STUDIES",
+  eyebrow: "Archive & case studies · 2024–2026",
+  heading: "Engineering calm precision across telemetry, products & design systems.",
+  lead: "Every project here documents the end-to-end design engineering process: conceived from first principles, wireframed and prototyped in Figma, and built with clean, maintainable code without handoff friction.",
+  facts: [
+    { label: "Focus", value: "UI/UX + Telemetry" },
+    { label: "Philosophy", value: "Design & Build" },
+    { label: "Standard", value: "WCAG AAA & Precision" },
+    { label: "Status", value: "Studio Jan 2027" },
+  ],
+  filtersLabel: "Filter case studies",
+  filters: {
+    all: "all case studies",
+    brand: "brand & systems",
+    telemetry: "telemetry & motorsport",
+    product: "product & web",
+  },
+  showing: "showing",
+  of: "of",
+  closingSubject: "Case study inquiry",
+  back: "Back to the portfolio",
+};
+
 export type CaseStudy = {
   id: string;
   slug: string;
@@ -282,29 +350,30 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "portfolio",
     slug: "portfolio",
-    title: "Portfolio v2 — Killing the AI Slop: Built from Zero",
-    kicker: "Tactile System, Spring Physics & Telemetry",
-    subtitle: "Ditching cookie-cutter templates for physical spring mass, cutting mats, and true telemetry.",
+    // DRAFT: card copy rewritten for the redesigned site (December 2026).
+    title: "Portfolio v2: from a server dashboard to a drawing desk",
+    kicker: "Portfolio redesign, designed and built",
+    subtitle: "My old portfolio sold me as a backend engineer. I rebuilt it to show that I design and build.",
     category: "product",
-    categoryLabel: "Design System & Web Architecture",
+    categoryLabel: "Portfolio redesign",
     year: "2026",
-    role: "Lead Designer & Product Engineer",
-    client: "Devarsh Kotak (Personal Archive)",
-    deliverables: ["Cutting-Mat Canvas Kit", "Interactive Physics Tuner", "Dual Paper/Dark Tokens", "Zero-CLS Layout Architecture"],
+    role: "Designer and front-end developer",
+    client: "Personal project",
+    deliverables: ["Illustrated hero", "Paper and ink design tokens", "Motion system", "Interactive case study"],
     metrics: [
-      { label: "Core Web Vitals", value: "100 / 100" },
-      { label: "Layout Shift (CLS)", value: "0.000" },
-      { label: "Cold Build Time", value: "< 1.8s" },
-      { label: "Viewports Tested", value: "360px – 4K" },
+      { label: "Home sections", value: "8" },
+      { label: "Typefaces", value: "4" },
+      { label: "Routes, all static", value: "14" },
+      { label: "Widths checked", value: "360–1920px" },
     ],
     summary: [
-      "Rejected generic AI boilerplate (purple radial glows, floaty linear transitions, blurry glassmorphic cards) for architectural craft.",
-      "Engineered a tactile physical materials system: self-healing cutting mat, 28px graph paper archive, and high-frequency telemetry glass.",
-      "Custom spring dynamics engine modeling natural frequency and damping ratio, ensuring every interaction feels weighted and mechanical.",
+      "The old site was black and red capitals with system readouts that measured nothing. The new one is a dark desk that turns to paper, with my name drawn big and me sitting on it.",
+      "Four typefaces with one job each, terracotta only for things you can act on, and only claims I can back up.",
+      "The case study puts the old and new sites side by side, section by section, with the tokens, the copy and the springs the site runs on.",
     ],
     stack: ["Next.js 16", "TypeScript", "Motion", "Tailwind CSS", "Figma"],
     href: "/case-studies/portfolio",
-    ctaLabel: "Read Interactive Case Study",
+    ctaLabel: "Read the case study",
     featured: true,
     accentColor: "#D94E34",
   },
@@ -369,6 +438,36 @@ export const caseStudies: CaseStudy[] = [
     accentColor: "#D94E34",
   },
   {
+    // DRAFT: written from the Tessra case study on the RCintel studio site.
+    id: "tessra",
+    slug: "tessra",
+    title: "Tessra — Event Badge & Lead System",
+    kicker: "Product concept, research and device UI",
+    subtitle: "From a screen nobody would pay for to the leads exhibitors already buy.",
+    category: "product",
+    categoryLabel: "Product Concept & Device UI",
+    year: "2026",
+    role: "Solo, end to end: research, brand, device UI, design system and website",
+    client: "Self-initiated concept",
+    deliverables: ["Research", "Brand", "Badge screens", "Design system", "Website"],
+    metrics: [
+      { label: "Hardware issues fixed", value: "9 of 10" },
+      { label: "Badge screen", value: "240 × 320" },
+      { label: "Text contrast", value: "7 : 1" },
+      { label: "Design system", value: "1 token file" },
+    ],
+    summary: [
+      "Began as a programmable event badge. Research showed exhibitors already pay for leads, so it became a consent-first lead system with an optional badge.",
+      "A design review fixed 9 of 10 hardware issues on paper, and one token file is shared by the badge, the dashboard and the website.",
+    ],
+    stack: ["Next.js", "TypeScript", "SVG drawings", "Design tokens", "Figma"],
+    href: "/case-studies/tessra",
+    isExternal: false,
+    ctaLabel: "Read the case study",
+    featured: true,
+    accentColor: "#2E5B7B",
+  },
+  {
     // DRAFT: rewritten to match /case-studies/safal-vidyalaya and the project's real status.
     id: "safal-vidyalaya",
     slug: "safal-vidyalaya",
@@ -427,10 +526,14 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+// DRAFT: words for the kinetic band between Case studies and Beliefs.
+export const kineticBand = ["Design it", "Build it", "Ship it", "From first sketch to live product"] as const;
+
 export const work = {
   eyebrow: "work",
   heading: "Selected work",
-  intro: "Four projects, each taken from brief to launch.",
+  // DRAFT: updated for five projects.
+  intro: "Five projects, each designed and built end to end.",
   repoLabel: "View the repo",
   demoLabel: "Open the demo",
   studyLabel: "Read the case study",
@@ -445,12 +548,16 @@ export const studyIndex = {
   listLabel: "Case studies",
   media: {
     portfolio: {
-      src: "/images/portfolio/new-hero.jpg",
-      alt: "The new portfolio hero: a cream graph-paper card with a terracotta border and Devarsh Kotak in a serif face.",
+      src: "/images/portfolio/site-hero.jpg",
+      alt: "The new portfolio hero: DEVARSH in huge cream letters with small drawings of Devarsh on them and cartoon clouds around.",
     },
     ri360: {
       src: "/images/ri360/overview-paper.jpg",
       alt: "RI360 overview page in the paper theme: the headline 175,606 laps, one pit wall.",
+    },
+    tessra: {
+      src: "/images/tessra/home.webp",
+      alt: "The Tessra concept site: the wordmark with a badge as its T and the line Every handshake counts.",
     },
     "safal-vidyalaya": {
       src: "/images/safal/after-home.jpg",
@@ -464,8 +571,6 @@ export const studioBridge = {
   here: "Portfolio",
   there: "Studio",
   cta: "Step into the studio",
-  // Shown under the CTA while the studio site is still the coming-soon page.
-  ctaNote: "rcintel.com goes live in January 2027",
 };
 
 export const lab = {
@@ -494,6 +599,9 @@ export const lookFor = {
   cta: "let's chat",
   ctaHint: "Tick what matters to you, or just say hello.",
   subject: "Hello from your portfolio",
+  // DRAFT: closing line at the end of the page (the email link).
+  closing: "LET'S TALK",
+  closingLabel: "Let's talk: email Devarsh",
 };
 
 export const notFound = {
@@ -1282,8 +1390,8 @@ export const portfolioCompare = {
         alt: "The old portfolio hero: DEVARSH in white and KOTAK in glowing red bold capitals on black, a System online badge, three square buttons and a telemetry panel showing system stability 100%.",
       },
       after: {
-        src: "/images/portfolio/new-hero.jpg",
-        alt: "The new portfolio hero: a cream graph-paper card with a terracotta border, Devarsh Kotak in a serif face, I design and build brands, two pill buttons and a line drawing of a browser window.",
+        src: "/images/portfolio/site-hero.jpg",
+        alt: "The new portfolio hero: DEVARSH in huge cream letters with a terracotta print shadow, four small drawings of Devarsh on the letters, cartoon clouds, I design and build websites and a Start a project button.",
       },
     },
     {
@@ -1294,8 +1402,8 @@ export const portfolioCompare = {
         alt: "The old About section, titled Engineering core, with two paragraphs, a red stat row reading BSc Comp Sci, 99.9% uptime and CAN_HIRE, and an animated server diagnostics panel.",
       },
       after: {
-        src: "/images/portfolio/new-about.jpg",
-        alt: "The new About section: a taped polaroid photo of Devarsh at a stadium beside the serif heading Design first. Then I build it., three short paragraphs and skill groups.",
+        src: "/images/portfolio/site-about.jpg",
+        alt: "The new About section: a taped polaroid photo of Devarsh at a stadium beside the heading Design first. Then I build it., three short paragraphs and skill groups.",
       },
     },
     {
@@ -1306,8 +1414,8 @@ export const portfolioCompare = {
         alt: "The old projects section, titled Deployment logs: three equal dark cards for RaceIntel360, AI Chatbot Assistant and Race Performance Dashboard.",
       },
       after: {
-        src: "/images/portfolio/new-work.jpg",
-        alt: "The new Selected work section: a large cream card for RI360 with a live screenshot slider, project notes and buttons for the case study and live site.",
+        src: "/images/portfolio/site-work.jpg",
+        alt: "The new Selected work section: RI360 as a large image-led row with a slider between its paper and pit-wall themes, and its project notes beside it.",
       },
     },
     {
@@ -1318,8 +1426,8 @@ export const portfolioCompare = {
         alt: "The old contact section, titled System connection, saying it is seeking roles in application support, full-stack, data engineering or IT within Canada, with email and phone cards.",
       },
       after: {
-        src: "/images/portfolio/new-contact.jpg",
-        alt: "The new contact section, titled What I look for: a checklist of four things wanted in a project, a let's chat button and an empty grid where a drawing appears as items are ticked.",
+        src: "/images/portfolio/site-contact.jpg",
+        alt: "The new contact section on the paper tone, titled What I look for: a checklist of four things wanted in a project, a let's chat button and an empty grid where a drawing appears as items are ticked.",
       },
     },
   ],
@@ -1327,7 +1435,9 @@ export const portfolioCompare = {
 
 /**
  * Portfolio case study (/case-studies/portfolio): the old devarshkotak.com against this site.
- * DRAFT: all copy below was written for Devarsh to edit (November 2026).
+ * DRAFT: all copy below was written for Devarsh to edit (November 2026, rewritten
+ * December 2026 for the illustrated hero, the paper tone and the new type).
+ * New-site screenshots were retaken from the local build on 12 Dec 2026.
  * Facts about the old site were observed on devarshkotak.com on 17 Nov 2026 (text, computed
  * colours and fonts). Facts about the new site come from this codebase and resume.md.
  * Spring presets are the real values from the components named in `source`.
@@ -1347,8 +1457,8 @@ export const portfolioStudy = {
   },
   hero: {
     eyebrow: "Case study · Portfolio redesign, designed and built",
-    heading: "From a server dashboard to a design desk.",
-    lead: "My old portfolio sold me as a backend and IT engineer looking for a job in Canada. It was black and red, set in capitals, and covered in system readouts. I've since moved into design and started a studio, so I rebuilt the site from scratch to show what I do now: design something, then build it.",
+    heading: "From a server dashboard to a drawing desk.",
+    lead: "My old portfolio sold me as a backend and IT engineer looking for a job in Canada. It was black and red, set in capitals, and covered in system readouts. I've since moved into design and started a studio, so I rebuilt the site from scratch: my name drawn big with me sitting on it, paper and ink instead of a control room, and only claims I can back up.",
     compareCta: "Compare the two sites",
     sectionsCta: "Section by section",
     meta: [
@@ -1359,9 +1469,9 @@ export const portfolioStudy = {
     ],
     stats: [
       { n: "5 → 8", d: "sections on the home page" },
-      { n: "2 → 3", d: "typefaces, each with one job" },
+      { n: "2 → 4", d: "typefaces, each with one job" },
       { n: "7 → 0", d: "decorative system readouts" },
-      { n: "0 → 16", d: "px of corner radius on cards" },
+      { n: "0 → 4", d: "drawings of me on the name" },
     ],
   },
   compare: {
@@ -1372,9 +1482,9 @@ export const portfolioStudy = {
   phones: {
     eyebrow: "on a phone",
     heading: "The first screen at 390px",
-    intro: "On the old site, the name filled the first screen. On the new one, you see who I am, what I do and two ways to act before you scroll.",
+    intro: "On the old site, the name filled the first screen and said nothing else. The name is still big, but now I'm sitting on it, and under it you read what I do and get a button to start a project.",
     before: { label: "Old site", src: "/images/portfolio/old-mobile.jpg", alt: "The old portfolio on a phone: the name in large white and red capitals on black, a system badge and the start of the description." },
-    after: { label: "New site", src: "/images/portfolio/new-mobile.jpg", alt: "The new portfolio on a phone: a cream card with the name in serif, I design and build brands, the pitch, two buttons and the local time, with an icon bar at the bottom." },
+    after: { label: "New site", src: "/images/portfolio/site-mobile.jpg", alt: "The new portfolio on a phone: DEVARSH in big cream letters with small drawings of Devarsh on them and two cartoon clouds above, then I design and build websites, the pitch, a Start a project button and the local time." },
   },
   sections: {
     eyebrow: "section by section",
@@ -1391,7 +1501,7 @@ export const portfolioStudy = {
         id: "hero",
         tab: "Hero",
         old: { src: "/images/portfolio/old-hero.jpg", alt: "Old hero: name in huge white and red capitals, status badge, square buttons, telemetry panel.", w: 1280, h: 800 },
-        now: { src: "/images/portfolio/new-hero.jpg", alt: "New hero: cream paper card with serif name, rotating word, pitch and two pill buttons.", w: 1280, h: 800 },
+        now: { src: "/images/portfolio/site-hero.jpg", alt: "New hero: DEVARSH in huge cream letters with a terracotta shadow, four small drawings of Devarsh on the letters, cartoon clouds, the tagline and a Start a project button.", w: 1280, h: 800 },
         then: [
           "Name in 128px bold Inter capitals, with KOTAK in red and a red glow.",
           "A badge reading 'System online - engineering control active'.",
@@ -1399,17 +1509,17 @@ export const portfolioStudy = {
           "Three square buttons (View projects, Download CV, Ask assistant) and a floating chat button.",
         ],
         now_: [
-          "A cream graph-paper card with a terracotta border that tilts slightly under the pointer on desktop.",
-          "Name in Fraunces, then 'I design and build' with a rotating word: brands, websites, interfaces, data tools, automations.",
-          "One sentence on what working with me is like, two pill buttons, and my local time in India.",
+          "DEVARSH set huge across the middle in Dela Gothic One, with an ink outline and a stepped terracotta shadow, like a print.",
+          "Four small drawings of me on the letters, cut from an RCintel poster and recoloured to this site's palette. Swirled cartoon clouds fill the space around them.",
+          "Below: 'I design and build' with a rotating word, one sentence on working with me, a 'Start a project' button and my local time in India.",
         ],
-        why: "The old hero said who I was. The new one says what I make, and gives a client somewhere to go next.",
+        why: "The old hero was a giant name and nothing else. The name is still the biggest thing on the screen, but now it carries a drawing of me at work, and the line under it says what I make.",
       },
       {
         id: "about",
         tab: "About",
         old: { src: "/images/portfolio/old-about.jpg", alt: "Old About: Engineering core heading, paragraphs, red stats and server diagnostics panel.", w: 1280, h: 800 },
-        now: { src: "/images/portfolio/new-about.jpg", alt: "New About: polaroid photo, serif heading, paragraphs and grouped skills.", w: 1280, h: 800 },
+        now: { src: "/images/portfolio/site-about.jpg", alt: "New About: a taped polaroid photo of Devarsh at a stadium, the heading Design first. Then I build it., three paragraphs and grouped skills.", w: 1280, h: 800 },
         then: [
           "Titled 'Engineering core', subtitled 'Reliability as a priority'.",
           "Two paragraphs about backend work, systems support and data pipelines.",
@@ -1428,32 +1538,33 @@ export const portfolioStudy = {
         id: "work",
         tab: "Work",
         old: { src: "/images/portfolio/old-work-full.jpg", alt: "Old Deployment logs section: three equal dark project cards.", w: 1280, h: 872 },
-        now: { src: "/images/portfolio/new-work-full.jpg", alt: "New Selected work section: large RI360 and Safal Vidyalaya cards with live comparisons.", w: 1280, h: 1250 },
+        now: { src: "/images/portfolio/site-work-full.jpg", alt: "New Selected work section: RI360 as a large image-led row with a theme slider and notes, then the start of the Tessra row.", w: 1280, h: 1250 },
         then: [
           "Titled 'Deployment logs': three equal dark cards in a row.",
           "RaceIntel360, AI Chatbot Assistant and Race Performance Dashboard.",
           "Each card had Architecture and Outcome text, tech tags and a 'Deploy source' link.",
         ],
         now_: [
-          "Titled 'Selected work': two large featured cards, then two smaller tilted ones.",
-          "RI360 and Safal Vidyalaya each carry a working before/after slider inside the card.",
-          "RCintel Brand System and Wedding RSVP Platform as the smaller cards.",
+          "Titled 'Selected work': five projects as image-led rows on the page, with no boxed cards.",
+          "RI360, Tessra and Safal Vidyalaya alternate sides at full size. RCintel Brand System and Wedding RSVP Platform pair up underneath.",
+          "RI360 carries a working slider between its paper and pit-wall themes.",
           "Featured projects link to a full case study and to the live site.",
         ],
-        why: "Three identical cards made every project look the same size. Now the two that show design and build together get the space, and you can see the result without leaving the page.",
+        why: "Three identical cards made every project look the same size. Now the pictures carry the section, and the projects that show design and build together get the most room.",
       },
       {
         id: "skills",
         tab: "Skills → Beliefs",
         old: { src: "/images/portfolio/old-skills.jpg", alt: "Old Technical arsenal section: three columns listing nineteen skills.", w: 1280, h: 802 },
-        now: { src: "/images/portfolio/new-beliefs.jpg", alt: "New Beliefs section: three paper notes on a dark grid.", w: 1280, h: 827 },
+        now: { src: "/images/portfolio/site-beliefs.jpg", alt: "New Beliefs section on the paper tone: three paper notes, ruled, graph and plain, under the heading Three notes I keep on the desk.", w: 1280, h: 827 },
         then: [
           "Titled 'Technical arsenal': three columns, 19 skills, from Linux admin to PyTorch.",
           "Every item had the same weight, so nothing stood out.",
         ],
         now_: [
           "The skills moved into About as four short groups.",
-          "This slot now holds 'Three notes I keep on the desk': three beliefs on paper notes that scatter as you scroll.",
+          "This slot now holds 'Three notes I keep on the desk': three beliefs on paper notes that scatter in as you scroll.",
+          "Here the whole page turns from the dark desk to paper, so the second half of the site reads like the notes themselves.",
         ],
         why: "A long skill list answers a recruiter's keyword search. Clients want to know how I work, so that is what this space says now.",
       },
@@ -1461,7 +1572,7 @@ export const portfolioStudy = {
         id: "contact",
         tab: "Contact",
         old: { src: "/images/portfolio/old-contact.jpg", alt: "Old System connection section with email and phone cards (phone blurred).", w: 1280, h: 800 },
-        now: { src: "/images/portfolio/new-contact.jpg", alt: "New What I look for checklist with a let's chat button.", w: 1280, h: 760 },
+        now: { src: "/images/portfolio/site-contact.jpg", alt: "New What I look for card on the paper tone: a checklist of four things wanted in a project, a let's chat button and an empty grid where a drawing appears.", w: 1280, h: 800 },
         then: [
           "Titled 'System connection', subtitled 'Open for professional inquiry'.",
           "'Seeking opportunities in Application Support, Full-stack development, data engineering or IT Infrastructure within Canada.'",
@@ -1470,6 +1581,7 @@ export const portfolioStudy = {
         now_: [
           "Titled 'What I look for': four things I want in a project, as a checklist.",
           "Ticking items draws an illustration, and 'let's chat' opens an email with your ticks in it.",
+          "The page ends on LET'S TALK in the display face, which is the email link.",
         ],
         why: "The old section asked for a job. The new one tells a client what a good project with me looks like.",
       },
@@ -1477,22 +1589,24 @@ export const portfolioStudy = {
         id: "footer",
         tab: "Footer",
         old: { src: "/images/portfolio/old-footer.jpg", alt: "Old footer with production-ready, latency, uptime and encryption readouts.", w: 1280, h: 216 },
-        now: { src: "/images/portfolio/new-footer.jpg", alt: "New footer: a single line, designed and built by Devarsh Kotak.", w: 1280, h: 109 },
+        now: { src: "/images/portfolio/site-footer.jpg", alt: "New footer: designed and built by Devarsh Kotak, with email, GitHub, LinkedIn and RCintel links.", w: 1280, h: 109 },
         then: [
           "'© 2026 DEVARSH_KOTAK // PRODUCTION_READY', followed by 'Latency: 4ms · Uptime: 100% · Secure: AES-256_GCM'.",
         ],
         now_: [
-          "One line: 'Designed and built by Devarsh Kotak.'",
+          "One line, 'Designed and built by Devarsh Kotak.', then my email, GitHub, LinkedIn and RCintel.",
         ],
         why: "None of those readouts measured anything. The new footer only says what is true.",
       },
     ],
     addedHeading: "New on the home page",
     added: [
-      { name: "Case studies", body: "Long-form write-ups for RI360, Safal Vidyalaya, RCintel and this site." },
+      { name: "Case studies", body: "Long-form write-ups for RI360, Tessra, Safal Vidyalaya, RCintel and this site." },
       { name: "Studio bridge", body: "A separate door to RCintel, my design studio, so it never competes with my own work." },
       { name: "Lab", body: "Small motion studies, the same effects the site uses, to play with." },
       { name: "Side rail", body: "An icon rail on the left (a bottom bar on phones) that tracks where you are on the page." },
+      { name: "Pen line", body: "A terracotta line draws down the left edge as you scroll, joining the sections into one page." },
+      { name: "Pen cursor", body: "With a mouse, the cursor leaves a fading ink line on the page." },
     ],
   },
   tokens: {
@@ -1502,16 +1616,17 @@ export const portfolioStudy = {
     oldLabel: "Old site",
     newLabel: "New site",
     rows: [
-      { name: "Page background", old: { label: "Near-black", value: "#0b0b0f" }, now: { label: "Canvas", value: "#111111" } },
+      { name: "Page background", old: { label: "Near-black", value: "#0b0b0f" }, now: { label: "Desk, then paper", value: "#111111" } },
       { name: "Accent", old: { label: "Racing red", value: "#e10600" }, now: { label: "Terracotta", value: "#d94e34" } },
       { name: "Card surface", old: { label: "Translucent navy", value: "#15151e" }, now: { label: "Paper", value: "#f4efe6" } },
       { name: "Main text", old: { label: "White", value: "#ffffff" }, now: { label: "Chalk / Ink", value: "#ede8df" } },
     ],
     type: [
-      { name: "Headings", old: "Inter, bold capitals", now: "Fraunces, sentence case" },
-      { name: "Body", old: "Inter", now: "Geist" },
-      { name: "Labels", old: "Roboto Mono, snake_case", now: "Geist Mono, lowercase" },
-      { name: "Corners", old: "Square (0px)", now: "Rounded (12–16px)" },
+      { name: "Display", old: "Inter, bold capitals", now: "Dela Gothic One, the name and big moments" },
+      { name: "Headings", old: "Inter, bold capitals", now: "Unbounded, sentence case" },
+      { name: "Body", old: "Inter", now: "Archivo" },
+      { name: "Labels", old: "Roboto Mono, snake_case", now: "Space Mono, plain words" },
+      { name: "Corners", old: "Square (0px)", now: "Rounded (12–22px)" },
       { name: "Buttons", old: "Square, white or outlined", now: "Pills, terracotta or outlined" },
     ],
   },
@@ -1536,22 +1651,22 @@ export const portfolioStudy = {
     labels: { problem: "On the old site", decision: "Decision", cost: "Cost" },
     items: [
       {
-        title: "Lead with what I make, not my job title",
+        title: "A big name, with me sitting on it",
         problem: "The first screen was my name in 128px capitals and a 'system online' badge. It told you nothing about what I could do for you.",
-        decision: "The hero now says 'I design and build' and rotates through the kinds of work I take on, with a direct way to start a project.",
-        cost: "A rotating word is less punchy than a giant name, and it needs a still version for reduced motion.",
+        decision: "The name is still the biggest thing on the first screen, but it carries four drawings of me at work, and right under it the page says 'I design and build' with a way to start a project.",
+        cost: "A word that size leaves less room for the pitch, so the tagline and button sit along the bottom, and on short laptop screens the word is capped by height.",
       },
       {
         title: "Paper and ink instead of a control room",
         problem: "Black, racing red and white capitals everywhere made every section look like the same dashboard.",
-        decision: "A dark desk with cream paper cards on it, terracotta for anything you can act on, and a faint cyan only as light.",
-        cost: "Cream cards on a dark page are a big jump in brightness, so I checked the contrast of every text pair on both surfaces.",
+        decision: "A dark desk with a fine grain and no grid lines, cream paper for anything you read, terracotta for anything you can act on. Halfway down, the whole page turns to paper.",
+        cost: "Every colour has to work on both the dark desk and the paper, so page text uses a colour that changes with the page, and I checked the contrast on both.",
       },
       {
-        title: "Three typefaces, three jobs",
+        title: "Four typefaces, four jobs",
         problem: "Inter did headings and body, and mono labels were written like code (CAN_HIRE, SYSTEMS_ENG), which made the page harder to read.",
-        decision: "Fraunces for headings, Geist for body, Geist Mono for small labels in plain lowercase.",
-        cost: "Three families cost more to load than one, so they come through next/font and there will not be a fourth.",
+        decision: "Dela Gothic One for the name and big moments, Unbounded for headings, Archivo for reading, Space Mono for small labels in plain words.",
+        cost: "Four families cost more to load than one, so they come through next/font and there will not be a fifth.",
       },
       {
         title: "Only claims I can back up",
@@ -1576,8 +1691,9 @@ export const portfolioStudy = {
       { name: "Magnetic buttons", source: "Magnetic", stiffness: 320, damping: 18, mass: 0.4 },
       { name: "Nav doodles", source: "DoodlePop", stiffness: 420, damping: 13, mass: 0.6 },
       { name: "Rotating word", source: "RotatingWord", stiffness: 260, damping: 22, mass: 0.7 },
-      { name: "Hero tilt", source: "TiltCard", stiffness: 160, damping: 18, mass: 1 },
-      { name: "Project cards", source: "TiltedCard", stiffness: 140, damping: 18, mass: 0.9 },
+      { name: "Paper notes", source: "ScatterNotes", stiffness: 170, damping: 17, mass: 1 },
+      { name: "Studio card tilt", source: "TiltCard", stiffness: 160, damping: 18, mass: 1 },
+      { name: "Pen line", source: "ScrollThread", stiffness: 140, damping: 32, mass: 1 },
     ],
     sliders: [
       { key: "stiffness", label: "Stiffness", hint: "Pull towards rest. Higher is snappier.", min: 60, max: 700, step: 10 },
@@ -1608,32 +1724,36 @@ export const portfolioStudy = {
     sample: "A sample card",
     items: [
       {
-        id: "mat",
-        name: "Cutting mat",
-        use: "Case study heroes and the work section",
+        id: "desk",
+        name: "Desk",
+        use: "The page behind everything, until it turns to paper",
         dark: true,
-        className: "cutting-mat",
-        description: "A 96px major grid over a 24px minor grid, with a ruler along the edge.",
-        contrast: "15.1 : 1 chalk on mat · 7.3 : 1 muted text",
+        className: "bg-canvas",
+        description: "Flat near-black with no grid lines. One fixed grain layer sits over the whole site, so every section shares the same texture.",
+        contrast: "15.5 : 1 chalk on canvas · 7.5 : 1 muted text",
         tokens: [
-          { name: "mat base", value: "#141416" },
+          { name: "--color-canvas", value: "#111111" },
           { name: "--color-chalk", value: "#ede8df" },
-          { name: "--color-accent", value: "#d94e34" },
+          { name: "--color-chalk-muted", value: "#a3a3a8" },
         ],
-        css: `.cutting-mat {
-  background-color: #141416;
-  background-image:
-    linear-gradient(rgb(237 232 223 / 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(237 232 223 / 0.09) 1px, transparent 1px),
-    linear-gradient(rgb(237 232 223 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(237 232 223 / 0.035) 1px, transparent 1px);
-  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+        css: `.desk-ground {
+  background-color: var(--color-canvas);
+}
+/* one grain layer over the whole site */
+.desk-ground::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,…feTurbulence…");
+  background-size: 180px 180px;
 }`,
       },
       {
         id: "graph",
         name: "Graph paper",
-        use: "Cards and case study sheets",
+        use: "Case study sheets and one of the belief notes",
         dark: false,
         className: "bg-paper-grid",
         description: "Cream paper with a 28px grid, used wherever there is a lot to read.",
@@ -1672,24 +1792,20 @@ export const portfolioStudy = {
 }`,
       },
       {
-        id: "canvas",
-        name: "Canvas grid",
-        use: "The dark desk behind everything",
-        dark: true,
-        className: "bg-canvas-grid",
-        description: "A quiet 48px grid on near-black. Cyan only ever appears here as faint light.",
-        contrast: "15.5 : 1 chalk on canvas · 7.5 : 1 muted text",
+        id: "plain",
+        name: "Plain paper",
+        use: "Sheets, cards and the third belief note",
+        dark: false,
+        className: "bg-paper",
+        description: "Cream with nothing on it, for the quietest surfaces: the contact card and the third note.",
+        contrast: "15.5 : 1 ink on paper · 13.0 : 1 soft ink",
         tokens: [
-          { name: "--color-canvas", value: "#111111" },
-          { name: "--color-canvas-grid", value: "#1e1e22" },
-          { name: "--color-chalk-muted", value: "#a3a3a8" },
+          { name: "--color-paper", value: "#f4efe6" },
+          { name: "--color-ink", value: "#18181b" },
+          { name: "--color-ink-soft", value: "#27272a" },
         ],
-        css: `.bg-canvas-grid {
-  background-color: var(--color-canvas);
-  background-image:
-    linear-gradient(var(--color-canvas-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-canvas-grid) 1px, transparent 1px);
-  background-size: 48px 48px;
+        css: `.bg-paper {
+  background-color: var(--color-paper);
 }`,
       },
     ],
@@ -1702,16 +1818,24 @@ export const portfolioStudy = {
     inputLabel: "Your text",
     fonts: [
       {
+        id: "display",
+        name: "Dela Gothic One",
+        role: "The name and big moments",
+        className: "font-display",
+        sample: "DEVARSH",
+        details: "A heavy, wide display face. It only appears big: the hero name, the closing line, the giant section names.",
+      },
+      {
         id: "serif",
-        name: "Fraunces",
+        name: "Unbounded",
         role: "Headings",
         className: "font-serif",
         sample: "Design first. Then I build it.",
-        details: "A soft, high-contrast serif. It gives headings warmth next to the technical labels.",
+        details: "A rounded, wide sans with the same character as the display face, at a size you can read a sentence in.",
       },
       {
         id: "sans",
-        name: "Geist",
+        name: "Archivo",
         role: "Body text",
         className: "font-sans",
         sample: "You brief one person, and I take the project from the first sketch to the live product.",
@@ -1719,23 +1843,12 @@ export const portfolioStudy = {
       },
       {
         id: "mono",
-        name: "Geist Mono",
+        name: "Space Mono",
         role: "Labels and numbers",
         className: "font-mono",
-        sample: "case-studies / portfolio · 360px → 1280px",
-        details: "Fixed-width, so numbers line up and labels read like annotations on a drawing.",
+        sample: "case-studies / portfolio · 360px → 1920px",
+        details: "Fixed-width, so numbers line up and labels read like notes on a drawing.",
       },
-    ],
-  },
-  limits: {
-    eyebrow: "not done yet",
-    heading: "What I haven't measured",
-    intro: "Being honest about the gaps is part of the same rule.",
-    items: [
-      "[PLACEHOLDER: Lighthouse scores, once the site is live on Vercel]",
-      "There are no automated tests. I check each change by building the site and looking at it at 360px and 1280px wide.",
-      "There is no light theme. The site is dark on purpose, with paper cards for reading.",
-      "I compared the home pages only. The old site had no case studies, so those pages have nothing to compare against.",
     ],
   },
   cta: {
@@ -1748,3 +1861,126 @@ export const portfolioStudy = {
 };
 
 export type PortfolioStudy = typeof portfolioStudy;
+
+/**
+ * Tessra case study (/case-studies/tessra).
+ * DRAFT: every fact is from the Tessra case study on the RCintel studio site
+ * (rcintel.vercel.app/work/tessra) and the live concept site
+ * (tessra-badge.vercel.app), read 2026-12-12. Images are captures of the
+ * live concept site.
+ */
+export const tessraStudy = {
+  draft: true,
+  meta: {
+    title: "Tessra: event badge and lead system · Case study · Devarsh Kotak",
+    description:
+      "A self-initiated product concept: from a programmable event badge to a consent-first lead system for trade shows, with a design review that fixed 9 of 10 hardware issues before anything was built.",
+  },
+  crumb: "tessra",
+  crumbParent: "case-studies",
+  liveUrl: "https://tessra-badge.vercel.app/",
+  studioUrl: "https://rcintel.vercel.app/work/tessra",
+  hero: {
+    eyebrow: "Case study · Product concept, research and device UI",
+    heading: "From a screen nobody would pay for to the leads exhibitors already buy.",
+    lead: "Tessra began as a sketch of a programmable event badge. Research turned it into a consent-first lead system for trade shows, and a design review fixed 9 of 10 hardware issues before anything was built.",
+    liveCta: "Open the live site",
+    studioCta: "Read it on the RCintel site",
+    image: {
+      src: "/images/tessra/home.webp",
+      alt: "The Tessra concept site: the wordmark with a badge as its T, drawn hardware parts above it, and the line Every handshake counts.",
+    },
+    meta: [
+      { label: "Client", value: "Self-initiated product concept" },
+      { label: "My role", value: "Solo, end to end: research, brand, device UI, design system and website" },
+      { label: "Timeline", value: "2026 · Concept stage, not a commercial product" },
+      { label: "Discipline", value: "Product, research, device UI" },
+    ],
+  },
+  numbers: {
+    eyebrow: "by the numbers",
+    heading: "Four figures from the project itself",
+    items: [
+      { value: "9/10", label: "Hardware issues fixed", note: "Found in a design review, fixed before any board was made" },
+      { value: "240×320", label: "Badge screen", note: "Pixels, designed to be read from about two metres" },
+      { value: "7:1", label: "Text contrast", note: "Or more, on a 16-bit colour panel" },
+      { value: "1", label: "Design system file", note: "One token file shared by the badge, the dashboard and the website" },
+    ],
+  },
+  brief: [
+    {
+      label: "The challenge",
+      body: "An exhibitor spends lakhs on a trade-show stall and leaves with a pile of business cards and no record of who agreed to a follow-up.",
+    },
+    {
+      label: "What I did",
+      body: "Researched what people already pay before designing, moved the product from a colour badge to consented lead capture, then reviewed the hardware sketch like an engineer.",
+    },
+    {
+      label: "The outcome",
+      body: "A consent-first lead system with an optional badge, 9 of 10 hardware issues fixed on paper, and one design system across device, dashboard and website.",
+    },
+  ],
+  chapters: {
+    eyebrow: "the story",
+    heading: "Five decisions, in order",
+    items: [
+      {
+        title: "A stall that ends in a pile of cards",
+        body: "A 9 m² stall at an Indian trade show costs roughly ₹2–2.6 lakh before travel, staff and print, an estimate from two published ranges for space and stall build. What exhibitors take home is a pile of business cards: names forgotten by Monday, and no record of who agreed to be contacted.",
+      },
+      {
+        title: "The research said the money isn't in the screen",
+        body: "Before designing the badge I checked what people already pay. Organisers spend ₹10–40 on a printed badge. Exhibitors already pay an estimated ₹4,000–12,000 per show to capture leads. So Tessra became a lead and consent system first. It works with ordinary printed badges, and the colour badge is an optional premium.",
+      },
+      {
+        title: "Freeze the outside, fix the inside",
+        body: "I froze the look of the concept sketch and reviewed it like an engineer, in blue pencil, on the sketch itself. The review found ten issues: an NFC tag that would be detuned between the board and the battery, a 500 mAh battery short of a show day, a glossy front that kills QR scans, buttons on the side where a chest presses them. Nine were fixed inside without changing how the badge looks. The single lanyard lug stays open for Rev B.",
+        images: [
+          {
+            src: "/images/tessra/review.webp",
+            alt: "The concept sketch of the badge marked up in blue pencil, with the issues found listed underneath.",
+          },
+          {
+            src: "/images/tessra/inside.webp",
+            alt: "Exploded drawing of the badge after the review: matte bezel, 2.4 inch display, main board, 1,000 mAh battery, ferrite sheet and the NFC tag moved onto the back cover.",
+          },
+        ],
+      },
+      {
+        title: "Designed for 240 × 320, read from two metres",
+        body: "A small screen, three buttons and bad light is the same problem as a race-car steering-wheel display: one glance, one job per screen. Names are sized from the panel's real pixel size so they never cut off, the QR gets its own full screen, and the palette is flat because a 16-bit panel bands gradients. Text sits at 7 : 1 contrast or more.",
+        images: [
+          {
+            src: "/images/tessra/screen.webp",
+            alt: "Two 240 by 320 pixel badge screens: a large name with role and company, and a full-screen QR code to scan.",
+          },
+        ],
+      },
+      {
+        title: "Consent as a piece of interface",
+        body: "A Tessra lead only exists if the attendee agreed to share. Every lead carries a consent stamp: what was shared, with whom and when. The badge screens, the exhibitor dashboard and the website all read from one token file: three colours, one type family, one spacing scale.",
+        images: [
+          {
+            src: "/images/tessra/bond.webp",
+            alt: "A phone tapped against the back of the badge opens the attendee's profile with a consent stamp, above a flow of Tap, Profile opens, Lead plus consent.",
+          },
+        ],
+      },
+    ],
+  },
+  status: {
+    eyebrow: "where it stands",
+    heading: "A concept, honestly labelled",
+    body: "Tessra is a self-initiated product concept by RCintel. It is not a commercial product and no hardware has been made. The live site walks through the story, the design review, the screens and the lead flow.",
+    stackLabel: "Built with",
+    stack: ["Next.js", "TypeScript", "SVG drawings", "Design tokens", "Figma"],
+  },
+  cta: {
+    heading: "Have a product that needs the same care?",
+    body: "I research it, design it and build it, from the first sketch to the live site.",
+    primary: "Start a conversation",
+    subject: "A product like Tessra",
+    back: "All case studies",
+  },
+};

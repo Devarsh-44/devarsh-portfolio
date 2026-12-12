@@ -42,6 +42,22 @@ function DriftNote({
   );
 }
 
+/** Drops a note onto the page the first time it comes into view: it falls a
+ * little, turned, and settles flat with a spring. Visible without JS. */
+function DropIn({ index, still, children }: { index: number; still: boolean; children: React.ReactNode }) {
+  return (
+    <motion.div
+      data-reveal
+      initial={still ? false : { opacity: 0, y: -90, rotate: index % 2 ? 10 : -10, scale: 1.04 }}
+      whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+      viewport={{ once: true, amount: "some", margin: "0px 0px -10% 0px" }}
+      transition={{ type: "spring", stiffness: 170, damping: 17, delay: 0.1 + index * 0.14 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 /**
  * Three belief notes sitting in a loose cluster. From `md` up they drift apart
  * and rotate as the section scrolls toward Work. Stacked and still on mobile
@@ -86,7 +102,9 @@ export function ScatterNotes({
           layout={LAYOUT[i % LAYOUT.length]}
           drift={drift}
         >
-          <PaperNote text={note.text} paper={note.paper} index={i} draftLabel={draftLabel} />
+          <DropIn index={i} still={Boolean(reduce)}>
+            <PaperNote text={note.text} paper={note.paper} index={i} draftLabel={draftLabel} />
+          </DropIn>
         </DriftNote>
       ))}
     </ul>

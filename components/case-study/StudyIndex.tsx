@@ -32,13 +32,9 @@ export function StudyIndex({ studies }: { studies: CaseStudy[] }) {
                 <DeckMedia slug={s.slug} media={studyIndex.media} sizes="(max-width: 767px) 100vw, 1px" />
               </span>
               <span className="flex items-baseline gap-4">
-                <span className={`font-mono text-xs transition-colors duration-300 ${on ? "text-accent" : "text-chalk-muted"}`}>0{i + 1}</span>
                 <span className="flex-1">
                   <span className={`block font-serif text-2xl leading-snug transition-colors duration-300 sm:text-[1.7rem] ${on ? "text-chalk" : "text-chalk/75"}`}>
                     {s.title}
-                  </span>
-                  <span className="mt-1 block font-mono text-[11px] uppercase tracking-wider text-chalk-muted">
-                    {s.categoryLabel} · {s.year}
                   </span>
                 </span>
                 <span

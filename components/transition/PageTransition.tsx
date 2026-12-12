@@ -23,6 +23,9 @@ const TransitionContext = createContext<(href: string) => void>(() => {});
 export const usePageTransition = () => useContext(TransitionContext);
 
 /** The destination decides the look: each brand greets its own visitors. */
+/** Another site (the live RCintel studio): leave with a full page load. */
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+
 const themeFor = (href: string): Theme =>
   href.includes("rcintel") ? "studio" : "portfolio";
 
@@ -44,12 +47,13 @@ export function PageTransition({ children }: { children: ReactNode }) {
     (href: string) => {
       if (href === pathname || phase !== "idle") return;
       if (reduce) {
-        router.push(href);
+        if (isExternal(href)) window.location.assign(href);
+        else router.push(href);
         return;
       }
       target.current = href;
       startedFrom.current = pathname;
-      router.prefetch(href);
+      if (!isExternal(href)) router.prefetch(href);
       setTheme(themeFor(href));
       setPhase("in");
     },
@@ -61,11 +65,24 @@ export function PageTransition({ children }: { children: ReactNode }) {
     if (phase !== "in" || !target.current) return;
     const delay = theme === "studio" ? 650 : 500;
     const id = window.setTimeout(() => {
-      if (target.current) router.push(target.current);
+      const href = target.current;
       target.current = null;
+      if (!href) return;
+      if (isExternal(href)) window.location.assign(href);
+      else router.push(href);
     }, delay);
     return () => window.clearTimeout(id);
   }, [phase, router, theme]);
+
+  // Coming back from another site via the back button restores this page from
+  // the back/forward cache with the overlay still down: lift it.
+  useEffect(() => {
+    const restore = (e: PageTransitionEvent) => {
+      if (e.persisted) setPhase("idle");
+    };
+    window.addEventListener("pageshow", restore);
+    return () => window.removeEventListener("pageshow", restore);
+  }, []);
 
   // 2. Once the new route has rendered, hold for a beat, then reveal it.
   useEffect(() => {

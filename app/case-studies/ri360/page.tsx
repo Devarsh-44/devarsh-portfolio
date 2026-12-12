@@ -3,11 +3,13 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { PaceLab } from "@/components/case-study/PaceLab";
 import { ScreenTabs } from "@/components/case-study/ScreenTabs";
+import { StudyClosing } from "@/components/case-study/StudyClosing";
+import { StudyHead } from "@/components/case-study/StudyHead";
 import { StudyHeader } from "@/components/case-study/StudyHeader";
+import { ScrollThread } from "@/components/flow/ScrollThread";
 import { TransitionLink } from "@/components/transition/TransitionLink";
 import { DrawnUnderline } from "@/components/ui/DrawnUnderline";
 import { Footer } from "@/components/ui/Footer";
-import { MonoLabel } from "@/components/ui/MonoLabel";
 import { BeforeAfter } from "@/components/work/BeforeAfter";
 import { contact, ri360Compare, ri360Study as s, site } from "@/content";
 
@@ -22,20 +24,9 @@ export const metadata: Metadata = {
   },
 };
 
-const wrap = "mx-auto max-w-5xl px-4 sm:px-8";
-const sheet = "rounded-2xl border-2 border-accent bg-paper-grid p-5 text-ink sm:p-7";
+const wrap = "mx-auto max-w-6xl px-4 sm:px-8";
+const sheet = "rounded-[22px] bg-paper p-5 text-ink shadow-2xl shadow-black/40 sm:p-7";
 const pill = "inline-flex min-h-11 items-center gap-2 rounded-full px-5 font-mono text-sm";
-
-function Head({ eyebrow, heading, intro }: { eyebrow: string; heading: string; intro?: string }) {
-  return (
-    <div className="max-w-2xl">
-      <MonoLabel className="text-accent">{eyebrow}</MonoLabel>
-      <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">{heading}</h2>
-      <DrawnUnderline />
-      {intro && <p className="mt-5 leading-relaxed text-chalk-muted">{intro}</p>}
-    </div>
-  );
-}
 
 function Label({ children }: { children: ReactNode }) {
   return <span className="block font-mono text-[0.7rem] uppercase tracking-wider text-ink-soft">{children}</span>;
@@ -57,16 +48,15 @@ function Out({ href, children, primary = false }: { href: string; children: Reac
 /** RI360 case study: the data problem, six decisions, a runnable pace model, the screens and the limits. */
 export default function RI360CaseStudyPage() {
   return (
-    <div className="min-h-screen bg-canvas text-chalk">
+    <div className="min-h-screen text-chalk">
       <StudyHeader parent={s.crumbParent} current={s.crumb} />
 
-      <main>
-        <section className="cutting-mat relative overflow-x-clip border-b border-chalk/15">
-          <div className="ruler-x" aria-hidden />
+      <main className="relative overflow-x-clip">
+        <ScrollThread />
+        <section className="relative overflow-x-clip">
           <div className={`${wrap} pb-16 pt-14 sm:pb-20 sm:pt-20`}>
             <div className="max-w-3xl">
-              <MonoLabel className="text-accent">{s.hero.eyebrow}</MonoLabel>
-              <h1 className="mt-3 font-serif text-4xl leading-tight sm:text-6xl">{s.hero.heading}</h1>
+              <h1 className="font-serif text-4xl leading-tight sm:text-6xl">{s.hero.heading}</h1>
               <DrawnUnderline className="w-52" />
               <p className="mt-6 text-base leading-relaxed text-chalk-muted sm:text-lg">{s.hero.lead}</p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -85,7 +75,7 @@ export default function RI360CaseStudyPage() {
             </dl>
             <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {s.hero.stats.map((k) => (
-                <li key={k.d} className="rounded-xl border border-chalk/15 bg-canvas-grid p-4">
+                <li key={k.d} className="rounded-xl border border-chalk/15 bg-canvas p-4">
                   <span className="block font-serif text-3xl sm:text-4xl">{k.n}</span>
                   <span className="mt-1 block text-sm text-chalk-muted">{k.d}</span>
                 </li>
@@ -94,15 +84,15 @@ export default function RI360CaseStudyPage() {
           </div>
         </section>
 
-        <section className={`${wrap} py-16 sm:py-24`}>
-          <Head {...s.themes} />
+        <section className={`${wrap} py-20 sm:py-28`}>
+          <StudyHead n={1} {...s.themes} />
           <div className={`${sheet} mt-10`}>
             <BeforeAfter copy={ri360Compare} sizes="(min-width: 1024px) 940px, 100vw" />
           </div>
         </section>
 
-        <section className={`${wrap} pb-16 sm:pb-24`}>
-          <Head {...s.data} />
+        <section className={`${wrap} py-20 sm:py-28`}>
+          <StudyHead n={2} {...s.data} />
           <ol className={`${sheet} mt-10 space-y-6`}>
             {s.data.steps.map((step) => (
               <li key={step.label} className="grid gap-3 sm:grid-cols-[11rem_1fr] sm:gap-6">
@@ -129,8 +119,8 @@ export default function RI360CaseStudyPage() {
           </ol>
         </section>
 
-        <section className={`${wrap} pb-16 sm:pb-24`}>
-          <Head {...s.decisions} />
+        <section className={`${wrap} py-20 sm:py-28`}>
+          <StudyHead n={3} {...s.decisions} />
           <ol className="mt-10 space-y-5">
             {s.decisions.items.map((d, i) => (
               <li key={d.title} className={sheet}>
@@ -155,15 +145,15 @@ export default function RI360CaseStudyPage() {
           </ol>
         </section>
 
-        <section id="lab" className={`${wrap} scroll-mt-16 pb-16 sm:pb-24`}>
-          <Head {...s.lab} />
+        <section id="lab" className={`${wrap} scroll-mt-16 py-20 sm:py-28`}>
+          <StudyHead n={4} {...s.lab} />
           <div className={`${sheet} mt-10`}>
             <PaceLab copy={s.lab} />
           </div>
         </section>
 
-        <section className={`${wrap} pb-16 sm:pb-24`}>
-          <Head {...s.screens} />
+        <section className={`${wrap} py-20 sm:py-28`}>
+          <StudyHead n={5} {...s.screens} />
           <div className={`${sheet} mt-10`}>
             <ScreenTabs copy={s.screens} />
           </div>
@@ -182,8 +172,8 @@ export default function RI360CaseStudyPage() {
           </div>
         </section>
 
-        <section className={`${wrap} pb-16 sm:pb-24`}>
-          <Head {...s.design} />
+        <section className={`${wrap} py-20 sm:py-28`}>
+          <StudyHead n={6} {...s.design} />
           <div className={`${sheet} mt-10`}>
             <ul className="grid grid-cols-2 gap-5 md:grid-cols-4">
               {s.design.items.map((it) => (
@@ -205,8 +195,8 @@ export default function RI360CaseStudyPage() {
           </div>
         </section>
 
-        <section className={`${wrap} pb-16 sm:pb-24`}>
-          <Head {...s.pipeline} />
+        <section className={`${wrap} py-20 sm:py-28`}>
+          <StudyHead n={7} {...s.pipeline} />
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {s.pipeline.steps.map((step, i) => (
               <li key={step.title} className={sheet}>
@@ -218,8 +208,8 @@ export default function RI360CaseStudyPage() {
           </ol>
         </section>
 
-        <section className={`${wrap} pb-16 sm:pb-24`}>
-          <Head {...s.limits} />
+        <section className={`${wrap} py-20 sm:py-28`}>
+          <StudyHead n={8} {...s.limits} />
           <div className={`${sheet} mt-10`}>
             <ul className="space-y-3">
               {s.limits.items.map((item) => (
@@ -233,20 +223,7 @@ export default function RI360CaseStudyPage() {
           </div>
         </section>
 
-        <section className={`${wrap} pb-24`}>
-          <div className="rounded-2xl border border-chalk/15 bg-canvas-grid p-8 sm:p-12">
-            <h2 className="max-w-xl font-serif text-3xl leading-tight sm:text-4xl">{s.cta.heading}</h2>
-            <p className="mt-3 text-chalk-muted">{s.cta.body}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href={`mailto:${contact.email}?subject=${encodeURIComponent(s.cta.subject)}`} className={`${pill} bg-accent font-medium text-ink`}>
-                {s.cta.primary} <span aria-hidden>→</span>
-              </a>
-              <TransitionLink href="/case-studies" className={`${pill} border border-chalk/30 text-chalk hover:border-chalk`}>
-                <span aria-hidden>←</span> {s.cta.back}
-              </TransitionLink>
-            </div>
-          </div>
-        </section>
+        <StudyClosing subject={s.cta.subject} back={s.cta.back} />
       </main>
 
       <Footer />

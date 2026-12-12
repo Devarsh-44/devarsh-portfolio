@@ -1,307 +1,150 @@
 "use client";
 
 import { useState } from "react";
-import { caseStudies, site, contact } from "@/content";
+import { caseStudies, caseStudiesPage as c, studyIndex } from "@/content";
+import { StudyClosing } from "@/components/case-study/StudyClosing";
+import { StudyHeader } from "@/components/case-study/StudyHeader";
+import { ScrollThread } from "@/components/flow/ScrollThread";
 import { TransitionLink } from "@/components/transition/TransitionLink";
-import { Monogram } from "@/components/intro/Monogram";
-import { StudioPill } from "@/components/nav/StudioPill";
-import { MonoLabel } from "@/components/ui/MonoLabel";
 import { DrawnUnderline } from "@/components/ui/DrawnUnderline";
-import { TechTags } from "@/components/work/TechTags";
-import { TiltedCard } from "@/components/work/TiltedCard";
 import { Footer } from "@/components/ui/Footer";
-import { icons } from "@/components/ui/icons";
+import { Magnetic } from "@/components/ui/Magnetic";
+import { Parallax } from "@/components/ui/Parallax";
+import { Reveal, RevealItem, RevealList } from "@/components/ui/Reveal";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
+import { DeckMedia } from "@/components/work/DeckMedia";
+import { TechTags } from "@/components/work/TechTags";
 
-const CARD_TILTS = [-1.2, 1.1, -1.4, 0.9];
+type Filter = keyof typeof c.filters;
+const wrap = "mx-auto max-w-6xl px-4 sm:px-8";
 
+/**
+ * The case studies index, in the home page's language: a big hero over a
+ * drifting backdrop word, simple filter pills, then one image-led row per
+ * study (preview plate beside its story, alternating sides), the pen line
+ * down the side, and the same closing line as the home page.
+ */
 export default function CaseStudiesIndexPage() {
-  const [filter, setFilter] = useState<"all" | "telemetry" | "product" | "brand">("all");
-  const Arrow = icons.arrowUpRight;
-
-  const filteredStudies =
-    filter === "all" ? caseStudies : caseStudies.filter((cs) => cs.category === filter);
+  const [filter, setFilter] = useState<Filter>("all");
+  const shown = filter === "all" ? caseStudies : caseStudies.filter((s) => s.category === filter);
+  const count = (f: Filter) => (f === "all" ? caseStudies.length : caseStudies.filter((s) => s.category === f).length);
 
   return (
-    <div className="min-h-screen bg-canvas text-chalk selection:bg-accent selection:text-paper antialiased">
-      {/* Sticky Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-chalk/15 bg-canvas/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-8">
-          <div className="flex items-center gap-3">
-            <TransitionLink
-              href="/"
-              aria-label={`${site.name}, back to home`}
-              className="py-1 text-accent transition-transform hover:scale-105"
-            >
-              <Monogram className="h-6 w-auto" />
-            </TransitionLink>
+    <div className="min-h-screen text-chalk">
+      <StudyHeader current={c.crumb} />
 
-            <span className="text-chalk/25 font-mono text-xs">/</span>
+      <main className="relative overflow-x-clip">
+        <ScrollThread />
 
-            <TransitionLink
-              href="/"
-              className="font-mono text-xs lowercase tracking-wide text-chalk-muted hover:text-chalk transition-colors"
-            >
-              {site.name}
-            </TransitionLink>
-
-            <span className="text-chalk/25 font-mono text-xs">/</span>
-
-            <span className="font-mono text-xs lowercase tracking-wide text-accent font-medium">
-              case-studies
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 sm:gap-4">
-            <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-chalk/15 bg-canvas-grid px-3 py-1 font-mono text-[11px] text-chalk-muted">
-              <span className="size-1.5 rounded-full bg-accent" />
-              {caseStudies.length} Deep Dives
-            </span>
-
-            <StudioPill />
-          </div>
-        </div>
-      </header>
-
-      {/* Cutting-Mat Hero Section with Metric Ruler */}
-      <section className="cutting-mat relative overflow-x-clip border-b border-chalk/15">
-        <div className="ruler-x" aria-hidden />
-
-        <div className="mx-auto max-w-5xl px-4 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-20">
-          <div className="max-w-3xl">
-            <MonoLabel className="text-accent">
-              ARCHIVE &amp; CASE STUDIES · 2024–2026
-            </MonoLabel>
-
-            <h1 className="mt-3 font-serif text-4xl leading-tight sm:text-6xl text-chalk">
-              Engineering calm precision across telemetry, products &amp; design systems.
-            </h1>
-
+        <section className={`${wrap} pb-16 pt-16 sm:pb-20 sm:pt-24`}>
+          <div className="relative max-w-4xl">
+            <SectionBackdrop word={c.backdrop} />
+            <h1 className="font-serif text-4xl leading-tight sm:text-6xl">{c.heading}</h1>
             <DrawnUnderline className="w-52" />
-
-            <p className="mt-6 text-base sm:text-lg leading-relaxed text-chalk-muted">
-              Every project here documents the end-to-end design engineering process:
-              conceived from first principles, wireframed and prototyped in Figma, and
-              built with clean, maintainable code without handoff friction.
-            </p>
+            <Reveal delay={0.15}>
+              <p className="mt-6 max-w-2xl leading-relaxed text-chalk-muted sm:text-lg">{c.lead}</p>
+            </Reveal>
           </div>
 
-          {/* Quick Metrics Strip */}
-          <div className="mt-10 grid grid-cols-2 gap-4 border-t border-chalk/15 pt-6 sm:grid-cols-4 max-w-3xl">
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-chalk-muted">
-                Focus
-              </div>
-              <div className="mt-1 font-mono text-sm font-semibold text-chalk">
-                UI/UX + Telemetry
-              </div>
-            </div>
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-chalk-muted">
-                Philosophy
-              </div>
-              <div className="mt-1 font-mono text-sm font-semibold text-accent">
-                Design &amp; Build
-              </div>
-            </div>
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-chalk-muted">
-                Standard
-              </div>
-              <div className="mt-1 font-mono text-sm font-semibold text-chalk">
-                WCAG AAA &amp; Precision
-              </div>
-            </div>
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-chalk-muted">
-                Status
-              </div>
-              <div className="mt-1 font-mono text-sm font-semibold text-[#7393B3]">
-                Studio Jan 2027
-              </div>
-            </div>
-          </div>
+          <RevealList as="dl" className="mt-12 grid max-w-4xl grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
+            {c.facts.map((f) => (
+              <RevealItem as="div" key={f.label}>
+                <dt className="font-mono text-[0.7rem] uppercase tracking-wider text-chalk-muted">{f.label}</dt>
+                <dd className="mt-1.5 text-sm font-medium text-chalk">{f.value}</dd>
+              </RevealItem>
+            ))}
+          </RevealList>
 
-          {/* Filter Tabs Bar */}
-          <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-b border-chalk/15 pb-4">
-            <div className="flex flex-wrap items-center gap-2">
-              {(
-                [
-                  { id: "all", label: "all case studies", count: caseStudies.length },
-                  {
-                    id: "brand",
-                    label: "brand & systems",
-                    count: caseStudies.filter((c) => c.category === "brand").length,
-                  },
-                  {
-                    id: "telemetry",
-                    label: "telemetry & motorsport",
-                    count: caseStudies.filter((c) => c.category === "telemetry").length,
-                  },
-                  {
-                    id: "product",
-                    label: "product & web",
-                    count: caseStudies.filter((c) => c.category === "product").length,
-                  },
-                ] as const
-              ).map((tab) => (
+          <div className="mt-14 flex flex-wrap items-center justify-between gap-4">
+            <div role="group" aria-label={c.filtersLabel} className="flex flex-wrap gap-2">
+              {(Object.keys(c.filters) as Filter[]).map((f) => (
                 <button
-                  key={tab.id}
+                  key={f}
                   type="button"
-                  onClick={() => setFilter(tab.id)}
-                  className={`rounded-full px-4 py-1.5 font-mono text-xs transition-all ${
-                    filter === tab.id
-                      ? "bg-accent text-paper font-semibold shadow-[0_0_18px_rgba(217,78,52,0.35)]"
-                      : "border border-chalk/20 bg-canvas/70 text-chalk-muted hover:border-chalk/40 hover:text-chalk"
+                  aria-pressed={filter === f}
+                  onClick={() => setFilter(f)}
+                  className={`min-h-11 rounded-full px-4 font-mono text-xs transition-colors ${
+                    filter === f
+                      ? "bg-accent text-ink"
+                      : "border border-chalk/25 text-chalk-muted hover:border-chalk/60 hover:text-chalk"
                   }`}
                 >
-                  {tab.label} ({tab.count})
+                  {c.filters[f]} ({count(f)})
                 </button>
               ))}
             </div>
-
-            <div className="font-mono text-xs text-chalk-muted">
-              showing {filteredStudies.length} of {caseStudies.length}
-            </div>
+            <p className="font-mono text-xs text-chalk-muted" aria-live="polite">
+              {c.showing} {shown.length} {c.of} {caseStudies.length}
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Main Case Studies Stream (Authentic Cream Paper Cards) */}
-      <main className="mx-auto max-w-5xl px-4 py-16 sm:px-8 sm:py-24">
-        <div className="space-y-16 md:space-y-20">
-          {filteredStudies.map((study, idx) => {
-            const tilt = CARD_TILTS[idx % CARD_TILTS.length];
+        <section className={`${wrap} py-12 sm:py-20`}>
+          <div className="space-y-24 md:space-y-32">
+            {shown.map((s, i) => {
+              const flip = i % 2 === 1;
+              const cta = (
+                <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-mono text-sm font-medium text-ink transition-transform hover:-translate-y-0.5">
+                  {s.ctaLabel} <span aria-hidden>{s.isExternal ? "↗" : "→"}</span>
+                </span>
+              );
+              return (
+                <article key={s.id} className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
+                  <Reveal y={40} className={`md:col-span-7 ${flip ? "md:order-2" : ""}`}>
+                    <Parallax distance={20}>
+                      <div className="rounded-[22px] bg-paper p-2 shadow-2xl shadow-black/40 transition-transform duration-500 ease-out hover:-translate-y-1.5 sm:p-3">
+                        <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
+                          <DeckMedia slug={s.slug} media={studyIndex.media} sizes="(min-width: 768px) 640px, 100vw" />
+                        </div>
+                      </div>
+                    </Parallax>
+                  </Reveal>
 
-            return (
-              <TiltedCard key={study.id} tilt={tilt}>
-                <div className="relative p-6 sm:p-10 md:p-12">
-                  {/* Subtle paper grid texture */}
-                  <div className="pointer-events-none absolute inset-0 bg-paper-grid opacity-50" />
-
-                  {/* Corner Index Number */}
-                  <div className="absolute right-6 top-6 font-mono text-5xl font-bold text-ink/10 select-none sm:text-7xl">
-                    0{idx + 1}
-                  </div>
-
-                  <div className="relative z-10 max-w-3xl">
-                    {/* Meta Header */}
-                    <div className="flex flex-wrap items-center gap-3">
-                      <MonoLabel className="text-ink-soft">
-                        0{idx + 1} · {study.categoryLabel} · {study.year}
-                      </MonoLabel>
-                      <span className="text-ink/30">/</span>
-                      <span className="font-mono text-xs font-semibold text-accent">
-                        {study.role}
-                      </span>
-                    </div>
-
-                    {/* Title & Subtitle */}
-                    <h2 className="mt-3 font-serif text-3xl sm:text-4xl leading-tight text-ink font-semibold">
-                      {study.title}
-                    </h2>
-                    <p className="mt-1 font-mono text-xs uppercase tracking-wider text-ink-soft">
-                      {study.subtitle}
-                    </p>
-
-                    {/* Bullet Points with Terracotta Rules */}
-                    <ul className="mt-6 space-y-3 leading-relaxed text-ink-soft">
-                      {study.summary.map((point, pIdx) => (
-                        <li key={pIdx} className="flex gap-3">
-                          <span
-                            aria-hidden
-                            className="mt-[0.7em] h-px w-4 shrink-0 bg-accent"
-                          />
-                          <span>{point}</span>
+                  <Reveal delay={0.12} className="md:col-span-5">
+                    <h2 className="font-serif text-3xl leading-tight text-chalk sm:text-4xl">{s.title}</h2>
+                    <p className="mt-2 text-chalk-muted">{s.subtitle}</p>
+                    <ul className="mt-5 space-y-3 leading-relaxed text-chalk-muted">
+                      {s.summary.map((p) => (
+                        <li key={p} className="flex gap-3">
+                          <span aria-hidden className="mt-[0.7em] h-px w-4 shrink-0 bg-accent" />
+                          <span>{p}</span>
                         </li>
                       ))}
                     </ul>
-
-                    {/* Key Telemetry / Performance Strip */}
-                    <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 rounded-xl border border-ink/10 bg-paper/90 p-4 shadow-sm backdrop-blur-sm">
-                      {study.metrics.map((m, mIdx) => (
-                        <div key={mIdx}>
-                          <div className="font-mono text-[10px] uppercase tracking-wider text-ink-soft">
-                            {m.label}
-                          </div>
-                          <div className="mt-1 font-mono text-xs sm:text-sm font-bold text-ink">
-                            {m.value}
-                          </div>
+                    <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3">
+                      {s.metrics.map((m) => (
+                        <div key={m.label}>
+                          <dt className="font-mono text-[0.68rem] uppercase tracking-wider text-chalk-muted">{m.label}</dt>
+                          <dd className="mt-0.5 font-serif text-lg text-chalk">{m.value}</dd>
                         </div>
                       ))}
+                    </dl>
+                    <div className="mt-6">
+                      <TechTags items={s.stack} tone="page" />
                     </div>
-
-                    {/* Footer Row: Tech Stack & Action Link */}
-                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-6">
-                      <TechTags items={study.stack} />
-
-                      {study.isExternal ? (
-                        <a
-                          href={study.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 border-b-2 border-accent pb-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:bg-accent/15"
-                        >
-                          <span>{study.ctaLabel}</span>
-                          <Arrow width={14} height={14} />
-                        </a>
-                      ) : (
-                        <TransitionLink
-                          href={study.href}
-                          className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-paper transition-all hover:bg-accent hover:text-paper hover:shadow-md"
-                        >
-                          <span>{study.ctaLabel}</span>
-                          <span aria-hidden>→</span>
-                        </TransitionLink>
-                      )}
+                    <div className="mt-7">
+                      <Magnetic strength={0.35}>
+                        {s.isExternal ? (
+                          <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-block">
+                            {cta}
+                          </a>
+                        ) : (
+                          <TransitionLink href={s.href} className="inline-block">
+                            {cta}
+                          </TransitionLink>
+                        )}
+                      </Magnetic>
                     </div>
-                  </div>
-                </div>
-              </TiltedCard>
-            );
-          })}
-        </div>
+                  </Reveal>
+                </article>
+              );
+            })}
+          </div>
+        </section>
 
-        {/* Bottom Collaboration Memo Card */}
-        <div className="mt-24">
-          <TiltedCard tilt={-0.8}>
-            <div className="p-8 sm:p-12 text-center">
-              <div className="mx-auto max-w-xl">
-                <MonoLabel className="text-accent">
-                  COLLABORATION &amp; WORK INQUIRIES
-                </MonoLabel>
-
-                <h3 className="mt-3 font-serif text-3xl sm:text-4xl text-ink font-semibold">
-                  Have a complex interface or telemetry project?
-                </h3>
-
-                <p className="mt-4 text-sm sm:text-base leading-relaxed text-ink-soft">
-                  I help studios, motorsport operations, and product teams transform high-density
-                  technical data into quiet, legible, high-performance interfaces.
-                </p>
-
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                  <a
-                    href={`mailto:${contact.email}?subject=Case%20Study%20Inquiry`}
-                    className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-paper shadow-sm transition-all hover:bg-accent/85 hover:scale-[1.02]"
-                  >
-                    <span>Start a Conversation</span>
-                    <span aria-hidden>→</span>
-                  </a>
-
-                  <TransitionLink
-                    href="/"
-                    className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-paper px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-ink transition-all hover:border-ink hover:bg-paper-grid"
-                  >
-                    <span>← Back to Portfolio</span>
-                  </TransitionLink>
-                </div>
-              </div>
-            </div>
-          </TiltedCard>
-        </div>
+        <StudyClosing subject={c.closingSubject} back={c.back} backHref="/" />
       </main>
 
-      {/* Shared Portfolio Footer */}
       <Footer />
     </div>
   );

@@ -35,14 +35,13 @@ export function PaperNote({
 
       <p>{text}</p>
 
-      <div className="mt-6 flex items-center justify-between font-mono text-xs not-italic text-ink-soft">
-        <span>0{index + 1}</span>
-        {draftLabel && (
+      {draftLabel && (
+        <div className="mt-6 flex items-center justify-end font-mono text-xs not-italic text-ink-soft">
           <span className="rotate-[-4deg] rounded border border-accent px-1.5 py-0.5 font-medium uppercase tracking-widest">
             {draftLabel}
           </span>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

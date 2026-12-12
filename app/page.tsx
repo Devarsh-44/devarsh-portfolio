@@ -8,6 +8,10 @@ import { LabStrip } from "@/components/lab/LabStrip";
 import { Nav } from "@/components/nav/Nav";
 import { SideRail } from "@/components/rail/SideRail";
 import { StudioBridge } from "@/components/studio/StudioBridge";
+import { KineticBand } from "@/components/flow/KineticBand";
+import { ScrollThread } from "@/components/flow/ScrollThread";
+import { kineticBand } from "@/content";
+import { ToneShift } from "@/components/flow/ToneShift";
 import { Footer } from "@/components/ui/Footer";
 import { Work } from "@/components/work/Work";
 
@@ -18,15 +22,21 @@ export default function Home() {
       <SideRail />
       <div className="relative pb-14 lg:pb-0 lg:pl-14">
         <Nav />
+        <ToneShift targetId="beliefs" />
         <main>
           <Hero />
-          <About />
-          <Work />
-          <CaseStudySection />
-          <Beliefs />
-          <StudioBridge />
-          <LabStrip />
-          <LookForCard />
+          {/* Everything after the hero shares one column and one pen line */}
+          <div className="relative overflow-x-clip">
+            <ScrollThread />
+            <About />
+            <Work />
+            <CaseStudySection />
+            <KineticBand words={kineticBand} />
+            <Beliefs />
+            <StudioBridge />
+            <LabStrip />
+            <LookForCard />
+          </div>
         </main>
         <Footer />
       </div>

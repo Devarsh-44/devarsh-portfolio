@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ri360Compare, safalCompare, type Project } from "@/content";
 import { BeforeAfter } from "./BeforeAfter";
@@ -11,6 +12,14 @@ export function ProjectVisual({
   project: Project;
   className?: string;
 }) {
+  if (project.shot) {
+    return (
+      <div className={`relative overflow-hidden rounded-xl bg-paper ${className}`}>
+        <Image src={project.shot.src} alt={project.shot.alt} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover object-left-top" />
+      </div>
+    );
+  }
+
   if (project.slug === "ri360") {
     return <BeforeAfter copy={ri360Compare} className={className} />;
   }
