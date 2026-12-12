@@ -66,12 +66,27 @@ function Cloud({ shape }: { shape: number }) {
 }
 
 /** Where the clouds float, as percentages of the hero, with size and drift timing. */
-const PLACES: { x: string; y: string; w: string; shape: number; d: number; flip?: boolean; wide?: boolean }[] = [
+const PLACES: {
+  x: string;
+  y: string;
+  w: string;
+  shape: number;
+  d: number;
+  flip?: boolean;
+  /** Shown at every width. */
+  wide?: boolean;
+  /** Phones only: fills the open space above and below the word there. */
+  phone?: boolean;
+}[] = [
   { x: "31%", y: "20%", w: "15cqw", shape: 0, d: 0, wide: true },
   { x: "63%", y: "21%", w: "13cqw", shape: 1, d: 1, flip: true, wide: true },
   { x: "1%", y: "60%", w: "13cqw", shape: 0, d: 2 },
   { x: "37%", y: "64%", w: "9cqw", shape: 1, d: 3 },
   { x: "84%", y: "58%", w: "11cqw", shape: 0, d: 4, flip: true },
+  { x: "3%", y: "12%", w: "18cqw", shape: 1, d: 5, phone: true },
+  { x: "78%", y: "14%", w: "16cqw", shape: 0, d: 6, flip: true, phone: true },
+  { x: "6%", y: "48%", w: "13cqw", shape: 0, d: 7, phone: true },
+  { x: "72%", y: "49%", w: "15cqw", shape: 1, d: 8, flip: true, phone: true },
 ];
 
 /**
@@ -86,7 +101,7 @@ export function HeroClouds() {
       {PLACES.map((p, i) => (
         <div
           key={i}
-          className={`hero-cloud absolute ${p.wide ? "" : "max-md:hidden"}`}
+          className={`hero-cloud absolute ${p.phone ? "md:hidden" : p.wide ? "" : "max-md:hidden"}`}
           style={{ left: p.x, top: p.y, width: p.w, "--c": p.d } as CSSProperties}
         >
           <div className="hero-cloud-bob" style={{ scale: p.flip ? "-1 1" : undefined }}>
