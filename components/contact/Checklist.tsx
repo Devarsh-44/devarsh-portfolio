@@ -17,6 +17,7 @@ export function Checklist({
   cta,
   hint,
   progressLabel,
+  booking,
 }: {
   items: readonly string[];
   email: string;
@@ -24,6 +25,7 @@ export function Checklist({
   cta: string;
   hint: string;
   progressLabel: string;
+  booking?: { href: string; label: string; meta: string; ariaLabel: string };
 }) {
   const reduce = useReducedMotion();
   const [ticked, setTicked] = useState<boolean[]>(() => items.map(() => false));
@@ -37,8 +39,8 @@ export function Checklist({
   }`;
 
   return (
-    <div className="grid gap-8 md:grid-cols-[1.1fr_1fr] md:gap-10">
-      <div className="flex flex-col">
+    <div className="grid gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-10">
+      <div className="flex min-w-0 flex-col">
         <ul className="divide-y divide-dashed divide-accent/60 border-y border-dashed border-accent/60">
           {items.map((item, i) => (
             <li key={item}>
@@ -75,7 +77,7 @@ export function Checklist({
           <Magnetic strength={0.25}>
           <motion.a
             href={href}
-            className={`inline-flex items-center rounded-xl border-[3px] border-accent px-7 py-3 font-serif text-2xl font-semibold italic transition-colors ${
+            className={`inline-flex w-60 items-center justify-center rounded-xl border-[3px] border-accent px-5 py-3 font-serif text-2xl font-semibold italic transition-colors ${
               complete ? "bg-accent text-ink" : "bg-transparent text-ink hover:bg-accent/15"
             }`}
             initial={false}
@@ -85,6 +87,30 @@ export function Checklist({
             {cta}
           </motion.a>
           </Magnetic>
+          {booking ? (
+            <Magnetic strength={0.25}>
+              <a
+                href={booking.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={booking.ariaLabel}
+                title={booking.meta}
+                className="group inline-flex w-60 items-center justify-center gap-2.5 rounded-xl border-[3px] border-ink bg-ink px-5 py-3 font-serif text-2xl font-semibold italic text-paper transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-6 shrink-0 transition-transform duration-300 ease-out group-hover:-rotate-6 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
+                  fill="none"
+                  aria-hidden
+                >
+                  <rect x="3" y="5" width="18" height="16" rx="2.5" className="stroke-accent" strokeWidth="2" />
+                  <path d="M3 10h18M8 3v4M16 3v4" className="stroke-accent" strokeWidth="2" strokeLinecap="round" />
+                  <path d="m9 15 2 2 4-4" className="stroke-paper" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {booking.label}
+              </a>
+            </Magnetic>
+          ) : null}
           <p className="font-mono text-xs text-ink-soft" aria-live="polite">
             {count} / {items.length} {progressLabel}
           </p>

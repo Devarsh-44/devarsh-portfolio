@@ -23,6 +23,8 @@ export const contact = {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/devarsh-kotak",
   },
+  // Google Calendar appointment page for booking a call.
+  booking: "https://calendar.app.google/VgHDov5ZLPmK2kRWA",
 };
 
 export const studio = {
@@ -599,6 +601,10 @@ export const lookFor = {
   cta: "let's chat",
   ctaHint: "Tick what matters to you, or just say hello.",
   subject: "Hello from your portfolio",
+  // DRAFT: second button next to "let's chat" that opens the booking page.
+  bookCta: "book a call",
+  bookMeta: "15-min intro · Google Calendar",
+  bookLabel: "Book a 15-minute intro call with Devarsh on Google Calendar (opens in a new tab)",
   // DRAFT: closing line at the end of the page (the email link).
   closing: "LET'S TALK",
   closingLabel: "Let's talk: email Devarsh",

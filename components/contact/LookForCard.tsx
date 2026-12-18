@@ -30,6 +30,12 @@ export function LookForCard() {
               cta={lookFor.cta}
               hint={lookFor.ctaHint}
               progressLabel={lookFor.progress}
+              booking={{
+                href: contact.booking,
+                label: lookFor.bookCta,
+                meta: lookFor.bookMeta,
+                ariaLabel: lookFor.bookLabel,
+              }}
             />
           </div>
         </Reveal>
