@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/components/seo/pageMetadata";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { PaceLab } from "@/components/case-study/PaceLab";
@@ -11,18 +12,9 @@ import { TransitionLink } from "@/components/transition/TransitionLink";
 import { DrawnUnderline } from "@/components/ui/DrawnUnderline";
 import { Footer } from "@/components/ui/Footer";
 import { BeforeAfter } from "@/components/work/BeforeAfter";
-import { contact, ri360Compare, ri360Study as s, site } from "@/content";
+import { contact, ri360Compare, ri360Study as s } from "@/content";
 
-export const metadata: Metadata = {
-  title: s.meta.title,
-  description: s.meta.description,
-  openGraph: {
-    title: s.meta.title,
-    description: s.meta.description,
-    url: `${site.url}/case-studies/ri360`,
-    type: "article",
-  },
-};
+export const metadata: Metadata = pageMetadata({ ...s.meta, path: "/case-studies/ri360" });
 
 const wrap = "mx-auto max-w-6xl px-4 sm:px-8";
 const sheet = "rounded-[22px] bg-paper p-5 text-ink shadow-2xl shadow-black/40 sm:p-7";

@@ -16,6 +16,20 @@ export const site = {
   timeZoneOffset: "UTC+5:30",
 };
 
+// Search and sharing: what Google, Bing and link previews show.
+export const seo = {
+  // DRAFT: home page title written for Devarsh to edit. Leads with what clients search for; about 50 characters.
+  homeTitle: "Devarsh Kotak · UI/UX Designer & Next.js Developer",
+  // DRAFT: home page description written for Devarsh to edit. Under 160 characters so Google shows it whole.
+  homeDescription:
+    "Devarsh Kotak is a UI/UX and product designer in India. He designs websites and product interfaces in Figma, then builds them in Next.js.",
+  // Share picture for every page that has no picture of its own.
+  shareImage: { url: "/images/og-banner.png", width: 1200, height: 630 },
+  // Leave empty when the site is verified by DNS. Paste a code here only if you
+  // pick the "HTML tag" method in Google Search Console or Bing Webmaster Tools.
+  verification: { google: "", bing: "" },
+};
+
 export const contact = {
   email: "devarshkotak44@gmail.com",
   github: { label: "GitHub", href: "https://github.com/Devarsh-44" },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/components/seo/pageMetadata";
 import Image from "next/image";
 import { StudyClosing } from "@/components/case-study/StudyClosing";
 import { StudyHeader } from "@/components/case-study/StudyHeader";
@@ -11,18 +12,9 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { DrawnUnderline } from "@/components/ui/DrawnUnderline";
 import { TechTags } from "@/components/work/TechTags";
-import { contact, site, tessraStudy as s } from "@/content";
+import { contact, tessraStudy as s } from "@/content";
 
-export const metadata: Metadata = {
-  title: s.meta.title,
-  description: s.meta.description,
-  openGraph: {
-    title: s.meta.title,
-    description: s.meta.description,
-    url: `${site.url}/case-studies/tessra`,
-    type: "article",
-  },
-};
+export const metadata: Metadata = pageMetadata({ ...s.meta, path: "/case-studies/tessra" });
 
 const wrap = "mx-auto max-w-6xl px-4 sm:px-8";
 const plate = "rounded-[22px] bg-paper p-2 shadow-2xl shadow-black/40 sm:p-3";

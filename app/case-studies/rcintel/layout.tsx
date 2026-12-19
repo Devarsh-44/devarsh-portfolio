@@ -1,16 +1,8 @@
 import type { Metadata } from "next";
-import { rcintelStudy, site } from "@/content";
+import { pageMetadata } from "@/components/seo/pageMetadata";
+import { rcintelStudy } from "@/content";
 
-export const metadata: Metadata = {
-  title: rcintelStudy.meta.title,
-  description: rcintelStudy.meta.description,
-  openGraph: {
-    title: rcintelStudy.meta.title,
-    description: rcintelStudy.meta.description,
-    url: `${site.url}/case-studies/rcintel`,
-    type: "article",
-  },
-};
+export const metadata: Metadata = pageMetadata({ ...rcintelStudy.meta, path: "/case-studies/rcintel" });
 
 export default function RCintelCaseStudyLayout({
   children,
