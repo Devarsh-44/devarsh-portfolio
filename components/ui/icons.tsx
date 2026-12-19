@@ -98,6 +98,13 @@ export const icons = {
       <path d="M7 17 17 7M9 7h8v8" />
     </Base>
   ),
+  layers: (p: IconProps) => (
+    <Base {...p}>
+      <path d="m12 4 8 4.5-8 4.5-8-4.5Z" />
+      <path d="m4 12.5 8 4.5 8-4.5" />
+      <path d="m4 16.5 8 4.5 8-4.5" />
+    </Base>
+  ),
 };
 
 export type IconName = keyof typeof icons;

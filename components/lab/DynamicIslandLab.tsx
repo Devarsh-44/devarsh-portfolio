@@ -63,7 +63,7 @@ export function DynamicIslandLab({ activeTheme }: { activeTheme: "dark" | "light
   ];
 
   const handleCopyEmail = () => {
-    navigator.clipboard?.writeText("kotakdevarsh0@gmail.com");
+    navigator.clipboard?.writeText("devarshkotak44@gmail.com");
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -421,7 +421,7 @@ export function DynamicIslandLab({ activeTheme }: { activeTheme: "dark" | "light
                         }`}
                       >
                         {copiedEmail ? "✓ Email Copied!" : "Copy Email ✉"}
-                        <div className="text-[9px] text-[#7393B3] truncate">kotakdevarsh0@gmail.com</div>
+                        <div className="text-[9px] text-[#7393B3] truncate">devarshkotak44@gmail.com</div>
                       </button>
 
                       <a

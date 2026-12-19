@@ -1,4 +1,4 @@
-export type DoodleName = "spark" | "layers" | "plane";
+export type DoodleName = "spark" | "layers" | "plane" | "code" | "portal";
 
 /** Small original line doodles that pop above nav items. Decorative only. */
 export function NavDoodle({ name, className = "size-11" }: { name: DoodleName; className?: string }) {
@@ -40,6 +40,23 @@ export function NavDoodle({ name, className = "size-11" }: { name: DoodleName; c
           <path d="M48 10 8 26l14 6 4 14 8-10 10 5z" />
           <path d="M48 10 22 32" />
           <path d="M6 44c4-1 7-3 9-6" strokeDasharray="2 5" className="text-accent" stroke="currentColor" />
+        </>
+      )}
+      {name === "code" && (
+        <>
+          {/* angle brackets with a terracotta slash */}
+          <path d="M20 18 10 28l10 10" />
+          <path d="M36 18 46 28 36 38" />
+          <path d="m32 14-8 28" className="text-accent" stroke="currentColor" />
+        </>
+      )}
+      {name === "portal" && (
+        <>
+          {/* studio archway with accent keystone */}
+          <path d="M14 46V24a14 14 0 0 1 28 0v22" />
+          <path d="M8 46h40" />
+          <path d="M28 22v10" className="text-accent" stroke="currentColor" />
+          <circle cx="28" cy="14" r="2.5" className="text-accent" stroke="currentColor" />
         </>
       )}
     </svg>

@@ -17,7 +17,7 @@ export const site = {
 };
 
 export const contact = {
-  email: "kotakdevarsh0@gmail.com",
+  email: "devarshkotak44@gmail.com",
   github: { label: "GitHub", href: "https://github.com/Devarsh-44" },
   linkedin: {
     label: "LinkedIn",
@@ -62,6 +62,7 @@ export const rail = [
   { id: "about", label: "about", icon: "user" },
   { id: "work", label: "work", icon: "grid" },
   { id: "case-studies", label: "case studies", icon: "note" },
+  { id: "services", label: "services", icon: "layers" },
   { id: "beliefs", label: "beliefs", icon: "pin" },
   { id: "studio", label: "rcintel", icon: "portal" },
   { id: "lab", label: "lab", icon: "flask" },
@@ -144,6 +145,103 @@ export const caseStudiesSection = {
   intro:
     "End-to-end breakdowns from first principles: geometry, semantic tokens, HMI architecture, and high-contrast accessibility.",
   viewAllLabel: "View all case studies",
+};
+
+export type ServiceItem = {
+  id: string;
+  title: string;
+  description: string;
+  deliverables: readonly string[];
+  outcome: string;
+  seenIn: readonly string[];
+};
+
+export const services = {
+  eyebrow: "services",
+  // DRAFT: heading and intro written for Devarsh to edit.
+  heading: "What I take on",
+  intro:
+    "Brand identity, product UI/UX, and production Next.js — designed and shipped end to end.",
+  deliverablesLabel: "Includes",
+  seenInLabel: "Seen in",
+  // DRAFT: action labels for expanding a service row and starting a conversation.
+  expandLabel: "Details",
+  collapseLabel: "Hide",
+  ctaLabel: "Book a call",
+  chatLabel: "Or start a brief",
+  studioLinkLabel: "Full scope on RCintel",
+  items: [
+    {
+      id: "brand-identity",
+      title: "Brand identity",
+      description:
+        "Marks, colour and type that hold up from a 16 px favicon to hot-foil print.",
+      deliverables: [
+        "Logo family and lockups",
+        "Colour and type system",
+        "Brand guidelines",
+      ],
+      outcome:
+        "A brand that holds from a browser tab to a printed card, and a guide that keeps it consistent.",
+      seenIn: ["RCintel Brand System"],
+    },
+    {
+      id: "product-ui-ux",
+      title: "Product UI/UX",
+      description:
+        "Audits, flows and production interfaces that people understand on first use.",
+      deliverables: [
+        "UX and IA audit",
+        "Flows and prototypes",
+        "Production-ready UI",
+      ],
+      outcome:
+        "An interface people understand on first use, designed right down to the edge cases.",
+      seenIn: ["Safal Vidyalaya", "RI360", "Tessra"],
+    },
+    {
+      id: "websites-and-motion",
+      title: "Websites and motion",
+      description:
+        "Sites designed and built in Next.js, with motion that explains instead of decorates.",
+      deliverables: [
+        "Structure and copy",
+        "Design and build",
+        "Motion and launch",
+      ],
+      outcome:
+        "A fast, accessible site that is live, measured and easy to keep up to date.",
+      seenIn: ["Portfolio v2", "Wedding RSVP & Guest Portal"],
+    },
+    {
+      id: "design-systems",
+      title: "Design systems",
+      description:
+        "Tokens and components shared by Figma and code, so products stay consistent as they grow.",
+      deliverables: [
+        "Token architecture",
+        "Component kit",
+        "Motion specification",
+      ],
+      outcome:
+        "One source of truth that keeps the product consistent as it grows.",
+      seenIn: ["Portfolio v2", "RCintel Brand System"],
+    },
+    {
+      id: "data-and-telemetry-ui",
+      title: "Data and telemetry UI",
+      description:
+        "Dense, live data made readable, from race strategy to SaaS dashboards.",
+      deliverables: [
+        "Custom SVG charts",
+        "Data pipelines",
+        "HMI and dashboard screens",
+      ],
+      outcome:
+        "Data people can read at a glance and trust, kept current without anyone running it by hand.",
+      seenIn: ["RI360"],
+    },
+  ] satisfies readonly ServiceItem[],
 };
 
 export type Project = {

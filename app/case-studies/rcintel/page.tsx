@@ -4,7 +4,7 @@ import { MarkLab } from "@/components/case-study/MarkLab";
 import { RCintelSignature } from "@/components/case-study/RCintelMarks";
 import { StudyPalette } from "@/components/case-study/StudyPalette";
 import { StudyTopbar } from "@/components/case-study/StudyTopbar";
-import { contact, rcintelStudy as s } from "@/content";
+import { contact, lookFor, rcintelStudy as s } from "@/content";
 import "./rcintel-case-study.css";
 
 const mail = (subject: string) => `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
@@ -175,6 +175,16 @@ export default function RCintelCaseStudyPage() {
                 <div className="flex flex-wrap gap-3">
                   <a href={mail(s.cta.subject)} className="btn btn-primary">
                     {s.cta.primary} <span aria-hidden>→</span>
+                  </a>
+                  <a
+                    href={contact.booking}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={lookFor.bookLabel}
+                    title={lookFor.bookMeta}
+                    className="btn"
+                  >
+                    {lookFor.bookCta} <span aria-hidden>↗</span>
                   </a>
                   <TransitionLink href="/" className="btn">
                     <span aria-hidden>←</span> {s.cta.back}

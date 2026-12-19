@@ -1,5 +1,5 @@
-import { TransitionLink } from "@/components/transition/TransitionLink";
 import { contact, footer, studio } from "@/content";
+import { FooterLink } from "./FooterLink";
 
 export function Footer() {
   return (
@@ -10,36 +10,41 @@ export function Footer() {
         </p>
         <ul className="flex flex-wrap gap-x-6">
           <li>
-            <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center hover:text-chalk hover:underline">
-              {contact.email}
-            </a>
+            <FooterLink
+              href={`mailto:${contact.email}`}
+              label={contact.email}
+              doodle="plane"
+              tilt={-8}
+            />
           </li>
           <li>
-            <a
+            <FooterLink
               href={contact.github.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center hover:text-chalk hover:underline"
-            >
-              {contact.github.label}
-            </a>
+              label={contact.github.label}
+              doodle="code"
+              tilt={7}
+              external
+            />
           </li>
           {contact.linkedin.href && (
             <li>
-              <a
+              <FooterLink
                 href={contact.linkedin.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center hover:text-chalk hover:underline"
-              >
-                {contact.linkedin.label}
-              </a>
+                label={contact.linkedin.label}
+                doodle="spark"
+                tilt={-7}
+                external
+              />
             </li>
           )}
           <li>
-            <TransitionLink href={studio.href} className="inline-flex min-h-11 items-center hover:text-chalk hover:underline">
-              {studio.name}
-            </TransitionLink>
+            <FooterLink
+              href={studio.href}
+              label={studio.name}
+              doodle="portal"
+              tilt={8}
+              transition
+            />
           </li>
         </ul>
       </div>

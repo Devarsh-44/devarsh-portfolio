@@ -13,6 +13,7 @@ import { ScrollThread } from "@/components/flow/ScrollThread";
 import { kineticBand } from "@/content";
 import { ToneShift } from "@/components/flow/ToneShift";
 import { Footer } from "@/components/ui/Footer";
+import { Services } from "@/components/services/Services";
 import { Work } from "@/components/work/Work";
 
 export default function Home() {
@@ -31,6 +32,7 @@ export default function Home() {
             <About />
             <Work />
             <CaseStudySection />
+            <Services />
             <KineticBand words={kineticBand} />
             <Beliefs />
             <StudioBridge />
