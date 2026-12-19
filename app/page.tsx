@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { About } from "@/components/about/About";
 import { Beliefs } from "@/components/beliefs/Beliefs";
 import { CaseStudySection } from "@/components/case-study/CaseStudySection";
@@ -15,10 +16,16 @@ import { ToneShift } from "@/components/flow/ToneShift";
 import { Footer } from "@/components/ui/Footer";
 import { Services } from "@/components/services/Services";
 import { Work } from "@/components/work/Work";
+import { PersonJsonLd } from "@/components/seo/PersonJsonLd";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
     <>
+      <PersonJsonLd />
       <IntroCurtain />
       <SideRail />
       <div className="relative pb-14 lg:pb-0 lg:pl-14">

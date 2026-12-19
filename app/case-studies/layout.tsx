@@ -1,23 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/components/seo/pageMetadata";
 
-export const metadata: Metadata = {
+// Every case study page sets its own canonical, so this one only reaches /case-studies.
+export const metadata: Metadata = pageMetadata({
   title: "Case Studies & Process Breakdowns · Devarsh Kotak",
   description:
     "In-depth design engineering case studies across motorsport telemetry, design systems, and product architecture by Devarsh Kotak.",
-  openGraph: {
-    title: "Case Studies & Process Breakdowns · Devarsh Kotak",
-    description:
-      "Engineering calm precision across telemetry, product systems & brand design.",
-    url: "https://devarshkotak.com/case-studies",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Case Studies & Process Breakdowns · Devarsh Kotak",
-    description:
-      "Engineering calm precision across telemetry, product systems & brand design.",
-  },
-};
+  shareDescription: "Engineering calm precision across telemetry, product systems & brand design.",
+  path: "/case-studies",
+  type: "website",
+});
 
 export default function CaseStudiesLayout({
   children,

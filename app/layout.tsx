@@ -3,7 +3,7 @@ import { Archivo, Dela_Gothic_One, Space_Mono, Unbounded } from "next/font/googl
 import Script from "next/script";
 import { InkTrail } from "@/components/flow/InkTrail";
 import { PageTransition } from "@/components/transition/PageTransition";
-import { site } from "@/content";
+import { seo, site } from "@/content";
 import "./globals.css";
 
 // Headings and taglines: wide geometric sans, a relative of the hero wordmark.
@@ -39,12 +39,14 @@ const spaceMono = Space_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.name} · ${site.role}`,
-  description: site.description,
+  title: seo.homeTitle,
+  description: seo.homeDescription,
+  // No canonical here on purpose: Next.js would hand it to every page. Each page sets its own.
   openGraph: {
-    title: `${site.name} · ${site.role}`,
-    description: site.description,
+    title: seo.homeTitle,
+    description: seo.homeDescription,
     url: site.url,
+    siteName: site.name,
     type: "website",
     images: [
       {
@@ -57,9 +59,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} · ${site.role}`,
-    description: site.description,
+    title: seo.homeTitle,
+    description: seo.homeDescription,
     images: ["/images/og-banner.png"],
+  },
+  // Only used if Search Console or Bing is verified with the HTML tag method.
+  verification: {
+    google: seo.verification.google || undefined,
+    other: seo.verification.bing ? { "msvalidate.01": seo.verification.bing } : undefined,
   },
 };
 

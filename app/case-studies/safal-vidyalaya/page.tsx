@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/components/seo/pageMetadata";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { StudyClosing } from "@/components/case-study/StudyClosing";
@@ -9,18 +10,9 @@ import { TransitionLink } from "@/components/transition/TransitionLink";
 import { DrawnUnderline } from "@/components/ui/DrawnUnderline";
 import { Footer } from "@/components/ui/Footer";
 import { BeforeAfter } from "@/components/work/BeforeAfter";
-import { contact, projects, safalCompare, safalStudy as s, site } from "@/content";
+import { contact, projects, safalCompare, safalStudy as s } from "@/content";
 
-export const metadata: Metadata = {
-  title: s.meta.title,
-  description: s.meta.description,
-  openGraph: {
-    title: s.meta.title,
-    description: s.meta.description,
-    url: `${site.url}/case-studies/safal-vidyalaya`,
-    type: "article",
-  },
-};
+export const metadata: Metadata = pageMetadata({ ...s.meta, path: "/case-studies/safal-vidyalaya" });
 
 const demo = projects.find((p) => p.slug === "safal-vidyalaya")?.link?.href ?? "#";
 const wrap = "mx-auto max-w-6xl px-4 sm:px-8";
