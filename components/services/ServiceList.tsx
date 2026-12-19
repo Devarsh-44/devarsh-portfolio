@@ -6,7 +6,7 @@ import type { ServiceItem } from "@/content";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { MonoLabel } from "@/components/ui/MonoLabel";
 import { RevealItem, RevealList } from "@/components/ui/Reveal";
-import { TechTags } from "@/components/work/TechTags";
+import { TransitionLink } from "@/components/transition/TransitionLink";
 
 const EASE = { duration: 0.32, ease: [0.22, 1, 0.36, 1] as const };
 
@@ -14,29 +14,33 @@ function ServiceSheet({
   service,
   deliverablesLabel,
   seenInLabel,
+  pageLinkLabel,
   ctaLabel,
   chatLabel,
   bookingHref,
+  showTitle = true,
 }: {
   service: ServiceItem;
   deliverablesLabel: string;
   seenInLabel: string;
+  pageLinkLabel: string;
   ctaLabel: string;
   chatLabel: string;
   bookingHref: string;
+  /** Off in the phone sheet, which opens right under the row that already shows the title. */
+  showTitle?: boolean;
 }) {
   return (
     <div className="rounded-[22px] border-[3px] border-accent bg-paper-grid p-6 text-ink shadow-[0_26px_60px_-22px_rgb(0_0_0/0.95)] sm:p-8">
-      <div className="flex items-baseline justify-between gap-4">
-        <MonoLabel className="text-accent">{deliverablesLabel}</MonoLabel>
-        <span className="font-mono text-xs text-ink-soft">{seenInLabel}</span>
-      </div>
+      <MonoLabel className="text-accent">{deliverablesLabel}</MonoLabel>
 
-      <h3 className="mt-2 font-serif text-2xl leading-snug text-ink sm:text-[1.7rem]">
-        {service.title}
-      </h3>
+      {showTitle && (
+        <h3 className="mt-2 font-serif text-2xl leading-snug text-ink sm:text-[1.7rem]">
+          {service.title}
+        </h3>
+      )}
 
-      <ul className="mt-5 divide-y divide-dashed divide-accent/60 border-y border-dashed border-accent/60">
+      <ul className={`${showTitle ? "mt-5" : "mt-3"} divide-y divide-dashed divide-accent/60 border-y border-dashed border-accent/60`}>
         {service.deliverables.map((d) => (
           <li key={d} className="flex items-center gap-3 py-3 text-base text-ink">
             <span className="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
@@ -50,7 +54,19 @@ function ServiceSheet({
       </p>
 
       <div className="mt-5">
-        <TechTags items={[...service.seenIn]} tone="ink" />
+        <span className="block font-mono text-xs text-ink-soft">{seenInLabel}</span>
+        <ul className="mt-2 flex flex-wrap gap-1.5">
+          {service.seenIn.map((work) => (
+            <li key={work.label}>
+              <TransitionLink
+                href={work.href}
+                className="inline-flex min-h-8 items-center rounded border border-ink-soft/30 px-2 font-mono text-xs text-ink-soft transition-colors hover:border-accent hover:text-accent"
+              >
+                {work.label}
+              </TransitionLink>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -64,9 +80,15 @@ function ServiceSheet({
             {ctaLabel} <span aria-hidden>→</span>
           </a>
         </Magnetic>
+        <TransitionLink
+          href={`/services/${service.slug}`}
+          className="inline-flex items-center border-b-2 border-accent pb-0.5 font-mono text-sm font-medium text-ink hover:text-accent"
+        >
+          {pageLinkLabel} <span aria-hidden className="ml-1">→</span>
+        </TransitionLink>
         <a
           href="#contact"
-          className="inline-flex items-center border-b-2 border-accent pb-0.5 font-mono text-sm font-medium text-ink hover:text-accent"
+          className="inline-flex items-center border-b-2 border-ink-soft/40 pb-0.5 font-mono text-sm text-ink-soft hover:text-accent"
         >
           {chatLabel}
         </a>
@@ -84,6 +106,7 @@ export function ServiceList({
   items,
   deliverablesLabel,
   seenInLabel,
+  pageLinkLabel,
   ctaLabel,
   chatLabel,
   bookingHref,
@@ -91,6 +114,7 @@ export function ServiceList({
   items: readonly ServiceItem[];
   deliverablesLabel: string;
   seenInLabel: string;
+  pageLinkLabel: string;
   expandLabel: string;
   collapseLabel: string;
   ctaLabel: string;
@@ -150,9 +174,11 @@ export function ServiceList({
                       service={item}
                       deliverablesLabel={deliverablesLabel}
                       seenInLabel={seenInLabel}
+                      pageLinkLabel={pageLinkLabel}
                       ctaLabel={ctaLabel}
                       chatLabel={chatLabel}
                       bookingHref={bookingHref}
+                      showTitle={false}
                     />
                   </div>
                 )}
@@ -176,6 +202,7 @@ export function ServiceList({
                 service={active}
                 deliverablesLabel={deliverablesLabel}
                 seenInLabel={seenInLabel}
+                pageLinkLabel={pageLinkLabel}
                 ctaLabel={ctaLabel}
                 chatLabel={chatLabel}
                 bookingHref={bookingHref}

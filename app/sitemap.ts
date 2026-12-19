@@ -1,8 +1,19 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content";
+import { servicePages, services, site } from "@/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = site.url;
+
+  // One page per service, under /services/<slug>.
+  const servicePagesInMap: MetadataRoute.Sitemap = servicePages.map((page) => {
+    const slug = services.items.find((item) => item.id === page.id)?.slug ?? page.crumb;
+    return {
+      url: `${baseUrl}/services/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    };
+  });
 
   return [
     {
@@ -53,5 +64,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    ...servicePagesInMap,
   ];
 }

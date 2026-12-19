@@ -167,7 +167,9 @@ export type ServiceItem = {
   description: string;
   deliverables: readonly string[];
   outcome: string;
-  seenIn: readonly string[];
+  /** Address of this service's own page, under /services. */
+  slug: string;
+  seenIn: readonly { label: string; href: string }[];
 };
 
 export const services = {
@@ -178,6 +180,8 @@ export const services = {
     "Brand identity, product UI/UX, and production Next.js — designed and shipped end to end.",
   deliverablesLabel: "Includes",
   seenInLabel: "Seen in",
+  // DRAFT: link from each service card to its own page.
+  pageLinkLabel: "Full details",
   // DRAFT: action labels for expanding a service row and starting a conversation.
   expandLabel: "Details",
   collapseLabel: "Hide",
@@ -187,6 +191,7 @@ export const services = {
   items: [
     {
       id: "brand-identity",
+      slug: "brand-identity",
       title: "Brand identity",
       description:
         "Marks, colour and type that hold up from a 16 px favicon to hot-foil print.",
@@ -197,10 +202,11 @@ export const services = {
       ],
       outcome:
         "A brand that holds from a browser tab to a printed card, and a guide that keeps it consistent.",
-      seenIn: ["RCintel Brand System"],
+      seenIn: [{ label: "RCintel Brand System", href: "/case-studies/rcintel" }],
     },
     {
       id: "product-ui-ux",
+      slug: "ui-ux-product-design",
       title: "Product UI/UX",
       description:
         "Audits, flows and production interfaces that people understand on first use.",
@@ -211,10 +217,11 @@ export const services = {
       ],
       outcome:
         "An interface people understand on first use, designed right down to the edge cases.",
-      seenIn: ["Safal Vidyalaya", "RI360", "Tessra"],
+      seenIn: [{ label: "Safal Vidyalaya", href: "/case-studies/safal-vidyalaya" }, { label: "RI360", href: "/case-studies/ri360" }, { label: "Tessra", href: "/case-studies/tessra" }],
     },
     {
       id: "websites-and-motion",
+      slug: "website-design-development",
       title: "Websites and motion",
       description:
         "Sites designed and built in Next.js, with motion that explains instead of decorates.",
@@ -224,11 +231,12 @@ export const services = {
         "Motion and launch",
       ],
       outcome:
-        "A fast, accessible site that is live, measured and easy to keep up to date.",
-      seenIn: ["Portfolio v2", "Wedding RSVP & Guest Portal"],
+        "A fast, accessible site that is live and easy to keep up to date.",
+      seenIn: [{ label: "Portfolio v2", href: "/case-studies/portfolio" }, { label: "Wedding RSVP & Guest Portal", href: "/case-studies" }],
     },
     {
       id: "design-systems",
+      slug: "design-systems",
       title: "Design systems",
       description:
         "Tokens and components shared by Figma and code, so products stay consistent as they grow.",
@@ -239,10 +247,11 @@ export const services = {
       ],
       outcome:
         "One source of truth that keeps the product consistent as it grows.",
-      seenIn: ["Portfolio v2", "RCintel Brand System"],
+      seenIn: [{ label: "Portfolio v2", href: "/case-studies/portfolio" }, { label: "RCintel Brand System", href: "/case-studies/rcintel" }],
     },
     {
       id: "data-and-telemetry-ui",
+      slug: "dashboard-data-ui",
       title: "Data and telemetry UI",
       description:
         "Dense, live data made readable, from race strategy to SaaS dashboards.",
@@ -253,10 +262,201 @@ export const services = {
       ],
       outcome:
         "Data people can read at a glance and trust, kept current without anyone running it by hand.",
-      seenIn: ["RI360"],
+      seenIn: [{ label: "RI360", href: "/case-studies/ri360" }],
     },
   ] satisfies readonly ServiceItem[],
 };
+
+/**
+ * One page per service, under /services/<slug>. Each page is written around
+ * the words a client types into Google for that kind of work, so it can show
+ * up for that search. Facts come from the rest of this file only.
+ */
+export type ServicePage = {
+  /** Matches an item id in services.items. */
+  id: string;
+  meta: { title: string; description: string };
+  crumb: string;
+  hero: { eyebrow: string; heading: string; lead: string };
+  /** Who this service is for, one line each. */
+  forWho: readonly string[];
+  /** What the client gets, one line each. */
+  deliverables: readonly string[];
+  /** Case studies that show this service, by slug. */
+  work: readonly string[];
+  faqs: readonly { q: string; a: string }[];
+  /** Short name used in the schema for Google. */
+  serviceType: string;
+};
+
+// DRAFT: all service page copy below is written for Devarsh to edit.
+export const servicePage = {
+  crumbParent: "services",
+  backLabel: "All services",
+  bookCta: "Book a call",
+  workCta: "See the work",
+  meta: [
+    { label: "Based in", value: "India · IST" },
+    { label: "Works with", value: "Clients anywhere, remotely" },
+    { label: "Design in", value: "Figma" },
+    { label: "Build in", value: "Next.js" },
+  ],
+  sections: {
+    forWho: { eyebrow: "who it's for", heading: "Who this is for" },
+    deliverables: { eyebrow: "what you get", heading: "What you get" },
+    process: {
+      eyebrow: "how it works",
+      heading: "How a project runs",
+      steps: [
+        { title: "A 15-minute call", body: "You tell me what you need and what is not working now. I ask about your users and your deadline." },
+        { title: "A written scope", body: "I send back what I will make, what I need from you and what it costs, before any work starts." },
+        { title: "Design in Figma", body: "You see the screens early and comment on them, so nothing in the build is a surprise." },
+        { title: "Build and handover", body: "The same person who designed it builds it, then hands it over so you can keep it up to date." },
+      ],
+    },
+    work: { eyebrow: "proof", heading: "Work that shows it" },
+    faqs: { eyebrow: "questions", heading: "Questions clients ask" },
+  },
+  closingSubject: (title: string) => `A project: ${title}`,
+};
+
+export const servicePages: readonly ServicePage[] = [
+  {
+    id: "brand-identity",
+    serviceType: "Brand identity design",
+    meta: {
+      title: "Brand Identity Designer · Devarsh Kotak",
+      description:
+        "Logo, colour and type systems with written brand guidelines, designed by Devarsh Kotak, a brand and UI designer in India working with clients remotely.",
+    },
+    crumb: "brand-identity",
+    hero: {
+      eyebrow: "Service · Brand identity",
+      heading: "A brand identity that holds from a favicon to print.",
+      lead: "I design logo families, colour and type systems, and the guidelines that keep them consistent. The same identity then carries into your website and product screens, because I design and build those too.",
+    },
+    forWho: [
+      "New businesses and studios that need a name to look like a real company",
+      "Teams whose logo breaks down at small sizes or on dark backgrounds",
+      "Founders who want one brand across website, product and print",
+    ],
+    deliverables: ["Logo family and lockups", "Colour and type system", "Brand guidelines", "Files ready for web and print"],
+    work: ["rcintel"],
+    faqs: [
+      { q: "Can you also design the website for the new brand?", a: "Yes. I design and build websites in Next.js, so the brand goes straight into the site without a handoff." },
+      { q: "Where are you based?", a: "India (IST, UTC+5:30). I work with clients remotely." },
+      { q: "How do we start?", a: "Book a 15-minute call and tell me about the business. I reply with a written scope." },
+    ],
+  },
+  {
+    id: "product-ui-ux",
+    serviceType: "UI/UX and product design",
+    meta: {
+      title: "UI/UX & Product Designer in India · Devarsh Kotak",
+      description:
+        "UX audits, user flows, prototypes and production-ready UI for web products and apps. Devarsh Kotak designs in Figma and builds what he designs.",
+    },
+    crumb: "ui-ux-product-design",
+    hero: {
+      eyebrow: "Service · UI/UX and product design",
+      heading: "UI/UX and product design for screens people understand on first use.",
+      lead: "I start with what your users are trying to do, map the flows, prototype them in Figma and design the final screens down to the edge cases. Because I also build, the design is made to work in code, not only in a mockup.",
+    },
+    forWho: [
+      "Startups shipping a first version of a web app or product",
+      "Teams with a product people find confusing or slow to use",
+      "Businesses whose website loses visitors before they enquire",
+    ],
+    deliverables: ["UX and information architecture audit", "User flows and clickable prototypes", "Production-ready UI in Figma", "A front end built in Next.js, if you want it"],
+    work: ["safal-vidyalaya", "ri360", "tessra"],
+    faqs: [
+      { q: "Do you do UX research or only visual design?", a: "Both. Each project starts with an audit of what users need and where they get stuck, then flows, then visual design." },
+      { q: "Can you build the design too?", a: "Yes. I build front ends in Next.js, so the screens you approve are the screens that ship." },
+      { q: "How do we start?", a: "Book a 15-minute call. I reply with a written scope before any work starts." },
+    ],
+  },
+  {
+    id: "websites-and-motion",
+    serviceType: "Website design and development",
+    meta: {
+      title: "Website Designer & Next.js Developer · Devarsh Kotak",
+      description:
+        "Websites designed in Figma and built in Next.js by one person, with motion that explains instead of decorates. Devarsh Kotak, web designer and developer in India.",
+    },
+    crumb: "website-design-development",
+    hero: {
+      eyebrow: "Service · Website design and development",
+      heading: "Websites designed and built by the same person.",
+      lead: "I plan the structure and copy, design the site in Figma and build it in Next.js, with motion where it helps people understand. You brief one person, so nothing gets lost between design and code.",
+    },
+    forWho: [
+      "Businesses whose current site looks dated or is hard to use on a phone",
+      "Schools, studios and small companies that need a site people can act on",
+      "Founders who want a fast site they can keep up to date",
+    ],
+    deliverables: ["Site structure and copy", "Design in Figma", "Build in Next.js", "Motion, launch and handover"],
+    work: ["portfolio", "safal-vidyalaya"],
+    faqs: [
+      { q: "Will the site work well on phones?", a: "Yes. I design and check every page on small screens as well as desktop." },
+      { q: "Can I update the site myself afterwards?", a: "Yes. I hand it over so you can keep it up to date, and explain how." },
+      { q: "How do we start?", a: "Book a 15-minute call and show me your current site, if you have one." },
+    ],
+  },
+  {
+    id: "design-systems",
+    serviceType: "Design systems",
+    meta: {
+      title: "Design Systems: Figma to Code · Devarsh Kotak",
+      description:
+        "Design tokens, component kits and motion specs shared by Figma and code, so your product stays consistent as it grows. By Devarsh Kotak, designer and developer.",
+    },
+    crumb: "design-systems",
+    hero: {
+      eyebrow: "Service · Design systems",
+      heading: "One design system shared by Figma and code.",
+      lead: "I set up the tokens, components and motion rules your team designs and builds with, so a new screen looks like the rest of the product without anyone redrawing it.",
+    },
+    forWho: [
+      "Products that look a little different on every screen",
+      "Teams where designers and developers keep redoing each other's work",
+      "Companies about to add new features or a second product",
+    ],
+    deliverables: ["Token architecture", "Component kit", "Motion specification", "Documentation your team can follow"],
+    work: ["portfolio", "rcintel", "tessra"],
+    faqs: [
+      { q: "Do you build the components in code too?", a: "Yes. The same tokens drive the Figma file and the code, so they stay in step." },
+      { q: "Can you work with an existing product?", a: "Yes. I start by auditing what is there and keep what already works." },
+      { q: "How do we start?", a: "Book a 15-minute call and walk me through the product." },
+    ],
+  },
+  {
+    id: "data-and-telemetry-ui",
+    serviceType: "Dashboard and data UI design",
+    meta: {
+      title: "Dashboard & Data UI Designer · Devarsh Kotak",
+      description:
+        "Dashboards, charts and data screens people can read at a glance, from race telemetry to SaaS analytics. Designed and built by Devarsh Kotak with custom SVG charts.",
+    },
+    crumb: "dashboard-data-ui",
+    hero: {
+      eyebrow: "Service · Dashboard and data UI",
+      heading: "Dashboards and data screens people can read at a glance.",
+      lead: "I design dense, live data so it is easy to read and to trust, and I can build the pipeline behind it. RI360 turns 175,606 Formula 1 laps into race traces and a strategy lab, updated after every race.",
+    },
+    forWho: [
+      "SaaS products whose dashboard shows everything and explains nothing",
+      "Teams with data in spreadsheets that should be a live screen",
+      "Motorsport and HMI projects where screens are read at speed",
+    ],
+    deliverables: ["Dashboard and HMI screens", "Custom SVG charts", "Data pipelines", "A front end built in React or Next.js"],
+    work: ["ri360"],
+    faqs: [
+      { q: "Can you work with our existing data?", a: "Yes. I can design around your current data and build the pipeline that keeps the screens up to date." },
+      { q: "Do you only work on motorsport?", a: "No. Motorsport is where I started, and the same approach works for any product with dense data." },
+      { q: "How do we start?", a: "Book a 15-minute call and show me the data and who reads it." },
+    ],
+  },
+];
 
 export type Project = {
   slug: string;
