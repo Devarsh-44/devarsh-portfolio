@@ -25,6 +25,7 @@ export function Services() {
             items={services.items}
             deliverablesLabel={services.deliverablesLabel}
             seenInLabel={services.seenInLabel}
+            pageLinkLabel={services.pageLinkLabel}
             expandLabel={services.expandLabel}
             collapseLabel={services.collapseLabel}
             ctaLabel={services.ctaLabel}

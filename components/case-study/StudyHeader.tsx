@@ -3,8 +3,17 @@ import { StudioPill } from "@/components/nav/StudioPill";
 import { TransitionLink } from "@/components/transition/TransitionLink";
 import { site } from "@/content";
 
-/** Sticky breadcrumb bar for a portfolio case study: monogram / case-studies / this page. Static. */
-export function StudyHeader({ parent, current }: { parent?: string; current: string }) {
+/** Sticky breadcrumb bar for a case study or service page: monogram / parent / this page. Static. */
+export function StudyHeader({
+  parent,
+  current,
+  parentHref = "/case-studies",
+}: {
+  parent?: string;
+  current: string;
+  /** Where the middle crumb goes. Case studies by default; service pages pass "/#services". */
+  parentHref?: string;
+}) {
   const link = "inline-flex min-h-11 items-center font-mono text-xs lowercase tracking-wide text-chalk-muted transition-colors hover:text-chalk";
 
   return (
@@ -17,7 +26,7 @@ export function StudyHeader({ parent, current }: { parent?: string; current: str
           <span aria-hidden className="font-mono text-xs text-chalk/25">/</span>
           {parent && (
             <>
-              <TransitionLink href="/case-studies" className={link}>
+              <TransitionLink href={parentHref} className={link}>
                 {parent}
               </TransitionLink>
               <span aria-hidden className="font-mono text-xs text-chalk/25">/</span>
