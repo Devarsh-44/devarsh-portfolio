@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ri360Compare, safalCompare, type Project } from "@/content";
+import { ri360Compare, safalCompare, type Project, tailraceStudy } from "@/content";
+import { StudyOrb } from "@/components/case-study/StudyOrb";
 import { BeforeAfter } from "./BeforeAfter";
 
 export function ProjectVisual({
@@ -18,6 +19,10 @@ export function ProjectVisual({
         <Image src={project.shot.src} alt={project.shot.alt} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover object-left-top" />
       </div>
     );
+  }
+
+  if (project.slug === "tailrace") {
+    return <StudyOrb copy={tailraceStudy.orb} plate className={className} />;
   }
 
   if (project.slug === "ri360") {

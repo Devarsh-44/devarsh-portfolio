@@ -471,7 +471,7 @@ export type Project = {
   study?: string;
   image: string;
   /** A real screenshot to show instead of a drawn visual. */
-  shot?: { src: string; alt: string };
+  shot?: { src: string; alt: string; };
 };
 
 export const projects: Project[] = [
@@ -521,6 +521,28 @@ export const projects: Project[] = [
       src: "/images/tessra/home.webp",
       alt: "The Tessra concept site: the wordmark with a badge as its T, drawn hardware parts above it, and the line Every handshake counts.",
     },
+  },
+  {
+    // DRAFT: written from the Tailrace case study notes and the live concept site, 2026-12-22.
+    slug: "tailrace",
+    title: "Tailrace",
+    kicker: "Dashboard concept: AI agent monitoring",
+    tier: "featured",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "WebGL", "Recharts"],
+    points: [
+      "When an AI agent fails, the cause is usually one step in the middle. Tailrace is a dashboard that takes you from the failing agent to that step.",
+      "A sphere of particles is the map: each area is one agent, and it swells and turns orange when most of that agent's runs fail. You can rewind the last nine minutes and watch it happen.",
+      "I designed and built all four screens: Runs, Trace, Cost and Alerts.",
+    ],
+    note: "A self-initiated concept. The company and all the data are invented.",
+    link: {
+      label: "tailrace.vercel.app",
+      href: "https://tailrace.vercel.app/",
+      cta: "Open the live site",
+    },
+    study: "/case-studies/tailrace",
+    // The card shows the live orb (StudyOrb), not a picture.
+    image: "tailrace-preview",
   },
   {
     slug: "safal-vidyalaya",
@@ -782,6 +804,36 @@ export const caseStudies: CaseStudy[] = [
     accentColor: "#2E5B7B",
   },
   {
+    // DRAFT: written from the Tailrace case study notes and the live concept site.
+    id: "tailrace",
+    slug: "tailrace",
+    title: "Tailrace: AI Agent Monitoring",
+    kicker: "Dashboard concept, designed and built",
+    subtitle: "When an AI agent fails, it's hard to see why. This dashboard shows you.",
+    category: "product",
+    categoryLabel: "Product Concept & Dashboard",
+    year: "2026",
+    role: "Product design, interface design and front-end build",
+    client: "Self-initiated concept",
+    deliverables: ["Product design", "Interactive orb", "Rewind", "Four working screens"],
+    metrics: [
+      { label: "Agents on the orb", value: "7" },
+      { label: "Screens", value: "4" },
+      { label: "Rewind", value: "9 minutes" },
+      { label: "Data", value: "Invented" },
+    ],
+    summary: [
+      "A sphere of particles maps every agent. The one that is failing turns orange, and opening it leads to the exact step that broke.",
+      "The whole simulation runs from one clock, so you can rewind the last nine minutes and see the failure start.",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "WebGL", "Recharts"],
+    href: "/case-studies/tailrace",
+    isExternal: false,
+    ctaLabel: "Read the case study",
+    featured: true,
+    accentColor: "#2A1FF0",
+  },
+  {
     // DRAFT: rewritten to match /case-studies/safal-vidyalaya and the project's real status.
     id: "safal-vidyalaya",
     slug: "safal-vidyalaya",
@@ -846,8 +898,8 @@ export const kineticBand = ["Design it", "Build it", "Ship it", "From first sket
 export const work = {
   eyebrow: "work",
   heading: "Selected work",
-  // DRAFT: updated for five projects.
-  intro: "Five projects, each designed and built end to end.",
+  // DRAFT: updated for six projects.
+  intro: "Six projects, each designed and built end to end.",
   repoLabel: "View the repo",
   demoLabel: "Open the demo",
   studyLabel: "Read the case study",
@@ -872,6 +924,10 @@ export const studyIndex = {
     tessra: {
       src: "/images/tessra/home.webp",
       alt: "The Tessra concept site: the wordmark with a badge as its T and the line Every handshake counts.",
+    },
+    tailrace: {
+      src: "/images/tailrace/dashboard.webp",
+      alt: "The Tailrace dashboard: a sphere of coloured particles with one orange area, a list of seven AI agents, a replay bar, and the latest runs below.",
     },
     "safal-vidyalaya": {
       src: "/images/safal/after-home.jpg",
@@ -2299,6 +2355,167 @@ export const tessraStudy = {
     body: "I research it, design it and build it, from the first sketch to the live site.",
     primary: "Start a conversation",
     subject: "A product like Tessra",
+    back: "All case studies",
+  },
+};
+
+/**
+ * Tailrace case study (/case-studies/tailrace).
+ * DRAFT: every fact is from the Tailrace project notes and the live concept
+ * site (tailrace.vercel.app), 2026-12-22. Images and video are captures of
+ * the real dashboard.
+ */
+export const tailraceStudy = {
+  draft: true,
+  meta: {
+    title: "Tailrace: AI agent monitoring dashboard · Case study · Devarsh Kotak",
+    description:
+      "A self-initiated dashboard concept: a sphere of particles shows which AI agent is failing, and leads to the exact step that broke. Designed and built in Next.js.",
+  },
+  crumb: "tailrace",
+  crumbParent: "case-studies",
+  title: "Tailrace",
+  liveUrl: "https://tailrace.vercel.app/",
+  hero: {
+    heading: "When an AI agent fails, it's hard to see why. So I made a dashboard that shows you.",
+    lead: "Tailrace is a monitoring dashboard for teams that run AI agents. It shows which agent is failing, the step that broke, and what it all costs.",
+    liveCta: "Open the live site",
+    video: {
+      src: "/images/tailrace/tailrace.mp4",
+      poster: "/images/tailrace/poster.webp",
+      label:
+        "Silent 19 second walkthrough of Tailrace: labelled agents draw the dashboard, one agent starts failing and turns orange on the orb, then the broken step and the cost screen are shown.",
+      width: 1440,
+      height: 810,
+    },
+    meta: [
+      { label: "Client", value: "Self-initiated concept" },
+      { label: "My role", value: "Product design, interface design and front-end build" },
+      { label: "Timeline", value: "2026 · Concept, not a commercial product" },
+      { label: "Data", value: "The company, the models and all the data are invented" },
+    ],
+  },
+  /** The live orb beside the title. Names and colours are the ones Tailrace uses. */
+  orb: {
+    idle: "Seven agents, all working. Drag to turn it, or tap an area to see whose it is.",
+    picked: "This area is",
+    failing: "is failing, so its area swells and turns orange.",
+    breakLabel: "Make one fail",
+    fixLabel: "Fix it",
+    nextLabel: "Next agent",
+    firstToFail: 2,
+    agents: [
+      { name: "support-resolver", tint: "#6a63ff" },
+      { name: "inbox-router", tint: "#5cc6ff" },
+      { name: "carrier-quote", tint: "#c78bff" },
+      { name: "invoice-matcher", tint: "#ff9fd0" },
+      { name: "claims-triage", tint: "#4fdcc4" },
+      { name: "customs-classifier", tint: "#9be27c" },
+      { name: "shipment-rebooker", tint: "#aab4ff" },
+    ],
+    colours: { calm: "#b9b9cc", bright: "#ffffff", failing: "#ff6a3a" },
+    still: {
+      src: "/images/tailrace/orb-failing.webp",
+      alt: "The Tailrace orb: a sphere of coloured particles with one large orange area labelled carrier-quote.",
+    },
+  },
+  numbers: {
+    eyebrow: "by the numbers",
+    heading: "Four figures from the build",
+    items: [
+      { value: "7", label: "Agents on one orb", note: "Each has its own area and colour, and none of the colours is close to orange" },
+      { value: "9 min", label: "Of rewind", note: "The orb, the chart and the list all go back together" },
+      { value: "1", label: "Clock", note: "Runs the whole simulation, so there is no server behind it" },
+      { value: "<0.1 s", label: "Stalled time", note: "In a six second test of the final build. An early development build stalled for about 1.9 seconds" },
+    ],
+  },
+  brief: [
+    {
+      label: "The problem",
+      body: "An AI agent works in steps. When the result is wrong, late or expensive, the cause is usually one step in the middle. Logs show thousands of lines and most dashboards show an average. Neither shows the step.",
+    },
+    {
+      label: "Who it is for",
+      body: "The engineer on call who has to find the broken step, the agent's owner who wants to know if the last version made things worse, and the finance lead who needs one number for the month.",
+    },
+    {
+      label: "What I made",
+      body: "Four working screens: Runs, Trace, Cost and Alerts. One invented freight company has one bad afternoon, and the same failure shows up on every screen that should know about it.",
+    },
+  ],
+  chapters: {
+    eyebrow: "the story",
+    heading: "Five decisions and the reason for each",
+    items: [
+      {
+        title: "The orb is the map",
+        body: "The sphere has seven areas, one for each agent. Point at an area to see how that agent is doing. Tap it and the orb turns to face you, while the chart and the list switch to that agent. Every new run sends out a ripple. An ordinary list beside the orb does the same job, so nobody has to use a sphere to get work done.",
+        images: [
+          {
+            src: "/images/tailrace/home.webp",
+            alt: "The Runs screen: the orb in the middle with one orange area, the seven agents listed on the right, and a row of dots for the last nine minutes below.",
+            width: 2160,
+            height: 1350,
+          },
+        ],
+      },
+      {
+        title: "Rewind to the moment it broke",
+        body: "Press Replay, or drag along the row of dots, to go back over the last nine minutes. You can watch one agent go from healthy to failing in about ten seconds. Everything is drawn from one clock, so rewinding only means drawing an earlier moment.",
+        images: [
+          {
+            src: "/images/tailrace/orb-calm.webp",
+            alt: "The orb before the failure: calm areas in violet, green and teal.",
+            width: 870,
+            height: 840,
+          },
+          {
+            src: "/images/tailrace/orb-failing.webp",
+            alt: "The same orb a few minutes later: one area has swollen and turned orange, labelled carrier-quote.",
+            width: 870,
+            height: 840,
+          },
+        ],
+      },
+      {
+        title: "Open the run, see the step",
+        body: "A failed run opens on a plain sentence: which step failed and why. Below it every step sits on one time axis. Open a step to see what it was given and what came back. Steps that never ran stay in the list, so the gap is visible.",
+        images: [
+          {
+            src: "/images/tailrace/trace.webp",
+            alt: "The steps of a failed run on a time axis. The rates.castell call is orange and open, showing its input and a timeout as its output.",
+            width: 2040,
+            height: 1140,
+          },
+        ],
+      },
+      {
+        title: "A plain answer before the chart",
+        body: "The cost screen starts with one large figure and one clear sentence: what has been spent, the forecast for the month, and how far that is from the budget. The sentence uses the same numbers as the chart. The days are built from dots, the same language as the orb.",
+        images: [
+          {
+            src: "/images/tailrace/cost.webp",
+            alt: "The Cost screen: a blue card with the amount spent this month beside a dotted chart of daily spending, with two unusual days in orange.",
+            width: 2076,
+            height: 1350,
+          },
+        ],
+      },
+      {
+        title: "Cut, then cut again",
+        body: "The first version had a grid of 160 beads, nine table columns and a texture for every step type. Together they were noise. Later versions lost the secondary statistics, the small labels above headings and the repeated legends. The one after that was clean but looked like every other dark dashboard, so the glow, the gradients and the thin borders went too.",
+      },
+    ],
+  },
+  status: {
+    eyebrow: "where it stands",
+    heading: "A concept, honestly labelled",
+    body: "Tailrace is a self-initiated concept, not a commercial product. No user interviews were run for it. The first thing I would test is whether someone new can find the broken step in under a minute, starting from the alert.",
+    stackLabel: "Built with",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "WebGL", "Recharts"],
+  },
+  cta: {
+    subject: "A dashboard like Tailrace",
     back: "All case studies",
   },
 };
