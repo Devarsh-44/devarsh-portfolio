@@ -1,9 +1,12 @@
 import { AREAS, FRAG, RIPPLES, SPOTS, VERT, shell } from "./orbShader";
 
-export type OrbState = { focus: number | null; failing: number | null; rough: number };
+/** `tone` dyes the whole orb one colour; leave it out for the normal colours. */
+export type OrbState = { focus: number | null; failing: number | null; rough: number; tone?: string | null };
 export type OrbOptions = {
   agents: readonly { name: string; tint: string }[];
   colours: { calm: string; bright: string; failing: string };
+  /** True when the areas have no names, so pointing at one or tapping it only makes ripples. */
+  nameless?: boolean;
   onPick: (area: number) => void;
   onLost: () => void;
 };
@@ -32,11 +35,13 @@ export function createOrb(el: HTMLCanvasElement, label: HTMLElement, options: Or
   gl.useProgram(prog);
   const u = (n: string) => gl.getUniformLocation(prog, n);
   const U = { rot: u("rot"), t: u("t"), rough: u("rough"), px: u("px"), ptr: u("ptr"), rip: u("rip"), bad: u("bad"), spot: u("spot"), lit: u("lit"), hush: u("hush") };
-  gl.uniform3fv(u("cool"), hex(options.colours.calm));
-  gl.uniform3fv(u("hot"), hex(options.colours.bright));
+  const COOL = u("cool"), HOT = u("hot"), calm = hex(options.colours.calm), bright = hex(options.colours.bright);
+  gl.uniform3fv(COOL, calm);
+  gl.uniform3fv(HOT, bright);
   gl.uniform3fv(u("alarm"), hex(options.colours.failing));
   gl.uniform1f(u("body"), 0.4);
-  gl.uniform3fv(u("tint"), options.agents.flatMap((a) => hex(a.tint)));
+  const TINT = u("tint"), tints = options.agents.map((a) => hex(a.tint));
+  gl.uniform3fv(TINT, tints.flat());
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const buf = gl.createBuffer();
@@ -55,6 +60,7 @@ export function createOrb(el: HTMLCanvasElement, label: HTMLElement, options: Or
   let detail = 1, slow = 0;
   const spot = new Float32Array(AREAS * 4), lit = new Float32Array(AREAS);
   SPOTS.forEach((d, i) => spot.set([...d, -1], i * 4));
+  let dye = 0, tone = calm;
   let hush = 0, over: number | null = null, held: number | null = null, free = false;
 
   /** From the ball to the screen, and back. */
@@ -74,6 +80,15 @@ export function createOrb(el: HTMLCanvasElement, label: HTMLElement, options: Or
     gl.uniformMatrix3fv(U.rot, false, [cy, sp * sy, -cp * sy, 0, cp, sp, sy, -sp * cy, cp * cy]);
     gl.uniform1f(U.t, time);
     gl.uniform1f(U.rough, soft);
+    if (state.tone || dye > 0.01) {
+      const goal = state.tone ? hex(state.tone) : tone, k = still ? 1 : 0.06;
+      tone = tone.map((v, i) => v + (goal[i] - v) * k);
+      dye += ((state.tone ? 1 : 0) - dye) * k;
+      gl.uniform3fv(COOL, calm.map((v, i) => v + (tone[i] - v) * dye * 0.9));
+      gl.uniform3fv(HOT, bright.map((v, i) => v + (tone[i] - v) * dye * 0.92));
+      // The chosen area keeps its own colour, so it stands out from the rest.
+      gl.uniform3fv(TINT, tints.flatMap((c, a) => (a === state.focus ? c : c.map((v, i) => v + (tone[i] - v) * dye))));
+    }
     gl.uniform4f(U.ptr, ptr.x, ptr.y, ptr.z, ptr.w);
     gl.uniform4fv(U.rip, rip);
     gl.uniform1fv(U.bad, bad);
@@ -92,7 +107,7 @@ export function createOrb(el: HTMLCanvasElement, label: HTMLElement, options: Or
     {
       const shown = over ?? chosen ?? named;
       const f = shown === null ? null : face(SPOTS[shown]);
-      label.style.opacity = f && f[2] > 0.05 ? "1" : "0";
+      label.style.opacity = f && f[2] > 0.05 && !options.nameless ? "1" : "0";
       if (f) label.style.transform = `translate(-50%, -50%) translate(${(f[0] * 0.4 * el.clientWidth).toFixed(1)}px, ${((-f[1] * 0.4 - 0.2) * el.clientHeight).toFixed(1)}px)`;
       const name = shown === null ? "" : options.agents[shown].name;
       if (label.textContent !== name) label.textContent = name;
@@ -170,7 +185,7 @@ export function createOrb(el: HTMLCanvasElement, label: HTMLElement, options: Or
   const move = (e: PointerEvent) => {
     [ptr.x, ptr.y, ptr.z] = aim(e); ptr.goal = 1;
     if (!drag) {
-      const next = areaAt([ptr.x, ptr.y, ptr.z]);
+      const next = options.nameless ? null : areaAt([ptr.x, ptr.y, ptr.z]);
       if (next !== over) { over = next; el.style.cursor = next === null ? "" : "pointer"; }
     }
     if (drag) {
@@ -185,7 +200,7 @@ export function createOrb(el: HTMLCanvasElement, label: HTMLElement, options: Or
   const up = (e: PointerEvent) => { if (drag && drag.moved < 6) {
       const dir = aim(e), area = areaAt(dir);
       ripple(false, dir);
-      if (area !== null) options.onPick(area);
+      if (area !== null && !options.nameless) options.onPick(area);
     } else if (drag && state.focus === null) free = true;
     drag = null; if (e.pointerType !== "mouse") ptr.goal = 0; };
   const leave = () => { ptr.goal = 0; if (over !== null) { over = null; } if (still) { ptr.w = 0; draw(); } };
