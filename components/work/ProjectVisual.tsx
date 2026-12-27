@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ri360Compare, safalCompare, type Project, tailraceStudy } from "@/content";
-import { StudyOrb } from "@/components/case-study/StudyOrb";
+import { ri360Compare, safalCompare, orbaltStudy, type Project } from "@/content";
+import { OrbaltOrb } from "@/components/case-study/OrbaltOrb";
 import { BeforeAfter } from "./BeforeAfter";
 
 export function ProjectVisual({
@@ -21,8 +21,8 @@ export function ProjectVisual({
     );
   }
 
-  if (project.slug === "tailrace") {
-    return <StudyOrb copy={tailraceStudy.orb} plate className={className} />;
+  if (project.slug === "orbalt") {
+    return <OrbaltOrb copy={orbaltStudy.orb} plate className={className} />;
   }
 
   if (project.slug === "ri360") {

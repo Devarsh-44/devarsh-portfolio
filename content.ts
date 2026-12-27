@@ -368,7 +368,7 @@ export const servicePages: readonly ServicePage[] = [
       "Businesses whose website loses visitors before they enquire",
     ],
     deliverables: ["UX and information architecture audit", "User flows and clickable prototypes", "Production-ready UI in Figma", "A front end built in Next.js, if you want it"],
-    work: ["safal-vidyalaya", "ri360", "tessra"],
+    work: ["safal-vidyalaya", "ri360", "orbalt", "tessra"],
     faqs: [
       { q: "Do you do UX research or only visual design?", a: "Both. Each project starts with an audit of what users need and where they get stuck, then flows, then visual design." },
       { q: "Can you build the design too?", a: "Yes. I build front ends in Next.js, so the screens you approve are the screens that ship." },
@@ -449,7 +449,7 @@ export const servicePages: readonly ServicePage[] = [
       "Motorsport and HMI projects where screens are read at speed",
     ],
     deliverables: ["Dashboard and HMI screens", "Custom SVG charts", "Data pipelines", "A front end built in React or Next.js"],
-    work: ["ri360"],
+    work: ["ri360", "tailrace"],
     faqs: [
       { q: "Can you work with our existing data?", a: "Yes. I can design around your current data and build the pipeline that keeps the screens up to date." },
       { q: "Do you only work on motorsport?", a: "No. Motorsport is where I started, and the same approach works for any product with dense data." },
@@ -497,6 +497,28 @@ export const projects: Project[] = [
     image: "ri360-preview",
   },
   {
+    // DRAFT: written from the Orbalt project notes and source (version 1.5.1), 2026-12-27.
+    slug: "orbalt",
+    title: "Orbalt",
+    kicker: "Desktop app: one brain for every AI",
+    tier: "featured",
+    stack: ["Electron", "JavaScript", "WebGL", "xterm.js", "Ollama"],
+    points: [
+      "Orbalt is a Windows app where different AIs work as one team. You type one sentence and choose who does what. A brain plans the work, hands out the jobs and checks the result.",
+      "The first version was a normal dashboard, and it was confusing. I removed almost everything and let one orb do the talking: white is calm, a bright patch is an AI at work, amber needs you, red is a problem and green is done.",
+      "It uses the AI plans you already pay for, or open models on your own computer, and asks before it runs anything important.",
+    ],
+    note: "I'm testing it in my own work. It isn't public yet.",
+    link: {
+      label: "orbalt-orb.vercel.app",
+      href: "https://orbalt-orb.vercel.app",
+      cta: "Build the orb yourself",
+    },
+    study: "/case-studies/orbalt",
+    // The card shows the live orb (OrbaltOrb), not a picture.
+    image: "orbalt-preview",
+  },
+  {
     // DRAFT: written from the Tessra case study on the RCintel studio site
     // (rcintel.vercel.app/work/tessra) and the live concept site, 2026-12-12.
     slug: "tessra",
@@ -524,15 +546,16 @@ export const projects: Project[] = [
   },
   {
     // DRAFT: written from the Tailrace case study notes and the live concept site, 2026-12-22.
+    // Reframed for SaaS founders 2026-12-27.
     slug: "tailrace",
     title: "Tailrace",
-    kicker: "Dashboard concept: AI agent monitoring",
+    kicker: "Dashboard concept for SaaS founders",
     tier: "featured",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "WebGL", "Recharts"],
     points: [
-      "When an AI agent fails, the cause is usually one step in the middle. Tailrace is a dashboard that takes you from the failing agent to that step.",
-      "A sphere of particles is the map: each area is one agent, and it swells and turns orange when most of that agent's runs fail. You can rewind the last nine minutes and watch it happen.",
-      "I designed and built all four screens: Runs, Trace, Cost and Alerts.",
+      "A dashboard for SaaS founders whose product runs on AI agents, and for the teams who look after them. It answers three questions: what is failing, which step broke, and what it all costs.",
+      "It gives a plain answer before the chart. The cost screen opens with what has been spent, the forecast for the month and how far that is from the budget, in one sentence.",
+      "I designed and built all four screens: Runs, Trace, Cost and Alerts. You can rewind the last nine minutes to see when something went wrong.",
     ],
     note: "A self-initiated concept. The company and all the data are invented.",
     link: {
@@ -541,8 +564,12 @@ export const projects: Project[] = [
       cta: "Open the live site",
     },
     study: "/case-studies/tailrace",
-    // The card shows the live orb (StudyOrb), not a picture.
+    // The card shows the dashboard; the live orb is on the case study page.
     image: "tailrace-preview",
+    shot: {
+      src: "/images/tailrace/dashboard.webp",
+      alt: "The Tailrace dashboard: a sphere of coloured particles with one orange area, a list of seven AI agents, a replay bar, and the latest runs below.",
+    },
   },
   {
     slug: "safal-vidyalaya",
@@ -774,6 +801,36 @@ export const caseStudies: CaseStudy[] = [
     accentColor: "#D94E34",
   },
   {
+    // DRAFT: written from the Orbalt project notes and source.
+    id: "orbalt",
+    slug: "orbalt",
+    title: "Orbalt: One Brain for Every AI",
+    kicker: "Desktop app, designed and tested by me",
+    subtitle: "Different AIs, working as one team. One orb tells you how it's going.",
+    category: "product",
+    categoryLabel: "Product & Desktop App",
+    year: "2026",
+    role: "Idea, product design, interface, name and testing",
+    client: "Self-initiated",
+    deliverables: ["Product design", "The orb", "Interface", "Name and logo"],
+    metrics: [
+      { label: "To start a build", value: "1 sentence" },
+      { label: "Orb signals", value: "5" },
+      { label: "Separate API bill", value: "None" },
+      { label: "Status", value: "In testing" },
+    ],
+    summary: [
+      "You type one sentence and choose which AI does what. A brain plans the work, hands out the jobs and checks the result.",
+      "It began as a crowded dashboard. Now one orb carries the message, and colour only appears when it means something.",
+    ],
+    stack: ["Electron", "JavaScript", "WebGL", "xterm.js", "Ollama"],
+    href: "/case-studies/orbalt",
+    isExternal: false,
+    ctaLabel: "Read the case study",
+    featured: true,
+    accentColor: "#F3F1EC",
+  },
+  {
     // DRAFT: written from the Tessra case study on the RCintel studio site.
     id: "tessra",
     slug: "tessra",
@@ -807,9 +864,9 @@ export const caseStudies: CaseStudy[] = [
     // DRAFT: written from the Tailrace case study notes and the live concept site.
     id: "tailrace",
     slug: "tailrace",
-    title: "Tailrace: AI Agent Monitoring",
+    title: "Tailrace: SaaS Dashboard for AI Agents",
     kicker: "Dashboard concept, designed and built",
-    subtitle: "When an AI agent fails, it's hard to see why. This dashboard shows you.",
+    subtitle: "For SaaS founders: what's failing, which step broke, and what it costs.",
     category: "product",
     categoryLabel: "Product Concept & Dashboard",
     year: "2026",
@@ -898,8 +955,8 @@ export const kineticBand = ["Design it", "Build it", "Ship it", "From first sket
 export const work = {
   eyebrow: "work",
   heading: "Selected work",
-  // DRAFT: updated for six projects.
-  intro: "Six projects, each designed and built end to end.",
+  // DRAFT: updated for seven projects.
+  intro: "Seven projects, each designed and built end to end.",
   repoLabel: "View the repo",
   demoLabel: "Open the demo",
   studyLabel: "Read the case study",
@@ -920,6 +977,10 @@ export const studyIndex = {
     ri360: {
       src: "/images/ri360/overview-paper.jpg",
       alt: "RI360 overview page in the paper theme: the headline 175,606 laps, one pit wall.",
+    },
+    orbalt: {
+      src: "/images/orbalt/create.webp",
+      alt: "Orbalt's Create screen: a large orb of white dots on black, with one box below that asks What should we build?",
     },
     tessra: {
       src: "/images/tessra/home.webp",
@@ -2360,6 +2421,175 @@ export const tessraStudy = {
 };
 
 /**
+ * Orbalt case study (/case-studies/orbalt).
+ * DRAFT: every fact is from the Orbalt project notes, its source (version
+ * 1.5.1) and Devarsh's own posts about it, 2026-12-27. Screens are captures of
+ * the real interface with its built-in sample data.
+ */
+export const orbaltStudy = {
+  draft: true,
+  meta: {
+    title: "Orbalt: one brain for every AI · Case study · Devarsh Kotak",
+    description:
+      "A Windows app where different AIs work as one team. How a crowded dashboard became one orb, and why the brain plans the work but never does it.",
+  },
+  crumb: "orbalt",
+  crumbParent: "case-studies",
+  title: "Orbalt",
+  liveUrl: "https://orbalt-orb.vercel.app",
+  hero: {
+    heading: "Every AI worked alone. So I designed one brain to run them as a team.",
+    lead: "Orbalt is a Windows app. You type one sentence, choose which AI does what, and get one project back. The orb tells you how it's going.",
+    liveCta: "Build the orb yourself",
+    video: {
+      src: "/images/orbalt/orbalt.mp4",
+      poster: "/images/orbalt/poster.webp",
+      label:
+        "Silent 20 second film about Orbalt: one sentence rolls down a track as a ball of dots, splits into one ball for each AI, stops at an amber gate until Allow is pressed, and joins into one finished ball.",
+      width: 1440,
+      height: 604,
+    },
+    meta: [
+      { label: "Client", value: "Self-initiated" },
+      { label: "My role", value: "Idea, product design, interface, name and testing" },
+      { label: "Timeline", value: "December 2026 · In testing, not public yet" },
+      { label: "How it was built", value: "With AI. The idea, the design decisions and the testing are mine" },
+    ],
+  },
+  /** The live orb. Colours are the ones the app uses; while one AI works, the rest of the orb dims. */
+  orb: {
+    groupLabel: "Show the orb in each state",
+    colours: { calm: "#b8b6b1", bright: "#fffdf8" },
+    states: [
+      { id: "calm", label: "Calm", say: "White: all calm. Nothing needs you.", tone: null },
+      { id: "working", label: "Working", say: "A bright patch: one of the AIs is working.", tone: "#55534f" },
+      { id: "ask", label: "Needs you", say: "Amber: it has a question and waits for your answer.", tone: "#ffc978" },
+      { id: "problem", label: "Problem", say: "Red: something went wrong.", tone: "#ff7d6b" },
+      { id: "done", label: "Done", say: "Green: the work is finished.", tone: "#7fe0c3" },
+    ],
+    still: {
+      src: "/images/orbalt/create.webp",
+      alt: "The Orbalt orb: a hollow ball of white dots with a rough, glowing edge.",
+      width: 2160,
+      height: 1350,
+    },
+  },
+  numbers: {
+    eyebrow: "by the numbers",
+    heading: "Four figures from the build",
+    items: [
+      { value: "1", label: "Sentence to start", note: "In plain words. You can add pictures or links to things you like" },
+      { value: "5", label: "Orb signals", note: "Calm, working, needs you, problem and done" },
+      { value: "0", label: "Separate API bills", note: "It uses the AI plans you already have, or open models that run on your computer" },
+      { value: "9 min", label: "A question went unseen", note: "In early testing. That one mistake changed how Orbalt asks for attention" },
+    ],
+  },
+  brief: [
+    {
+      label: "The problem",
+      body: "I had Claude, Gemini, Antigravity and local models on one computer. Each was good at something, and none of them knew what the others had done.",
+    },
+    {
+      label: "Who it is for",
+      body: "Me first. I use it for my own design work, and I'm its only tester for now. It is meant for people who already use more than one AI and are tired of carrying work between them.",
+    },
+    {
+      label: "What I made",
+      body: "One window with three places: Create, Build and Test. You say what you want, watch the plan being worked through, then run the result.",
+    },
+  ],
+  chapters: {
+    eyebrow: "the story",
+    heading: "Six decisions and the reason for each",
+    items: [
+      {
+        title: "From a dashboard to one orb",
+        body: "The first screen had cards, a table, a graph and labels everywhere. It worked, but it was confusing and I wouldn't have wanted to use it every day. I wanted it to feel like a brain, with space to think. So almost everything went, and one shape took over the job. The hardest part was deciding what to remove.",
+        images: [
+          {
+            src: "/images/orbalt/create.webp",
+            alt: "Orbalt's Create screen: a large orb of white dots, one box that asks What should we build?, and a short row of roles below it.",
+            width: 2160,
+            height: 1350,
+          },
+        ],
+      },
+      {
+        title: "Colour only when it means something",
+        body: "The orb is pearl white most of the time. When colour appears, it is telling you something. It grew out of the orb I had made for Tailrace, but it does a different job: there it is a map of agents, here it is one face for the whole app.",
+        images: [
+          {
+            src: "/images/orbalt/orb-sheet.webp",
+            alt: "A blueprint-style design sheet titled Designing the orb: the steps from the first screen to a hollow shell of dots, four notes on how it is built, and its states from calm to done.",
+            width: 1440,
+            height: 1800,
+          },
+        ],
+      },
+      {
+        title: "You choose who does what",
+        body: "Every role is a button. Press one to change which AI does that job, rename it or remove it, and use the plus to add another. The brain is a role too, so you also choose who leads.",
+        images: [
+          {
+            src: "/images/orbalt/roles.webp",
+            alt: "The Frontend role opened: a name field, a list with Ollama, Claude, Gemini and Antigravity, and Remove.",
+            width: 1200,
+            height: 648,
+          },
+        ],
+      },
+      {
+        title: "The brain plans, and never builds",
+        body: "This was the most important decision. The brain writes the plan and one set of shared notes, hands out the jobs, then checks the result, like a good studio lead. Because everyone works from the same notes, the parts fit together. If you change your mind halfway, you tell the brain and it updates the work.",
+        images: [
+          {
+            src: "/images/orbalt/plan.webp",
+            alt: "The Build panel for a sample project: a small orb, the word Building, and five jobs, each marked with the AI doing it and whether it is done.",
+            width: 555,
+            height: 1125,
+          },
+        ],
+      },
+      {
+        title: "It stops and asks, and makes sure you notice",
+        body: "Orbalt asks before it runs a command. In early testing, one question sat unanswered for nine minutes, because the app stayed quiet while its own window was in front. I had started a build and walked away. Now it alerts you if you've been away from the keyboard, and repeats until you answer. The orb turns amber and the question sits at the top of every screen.",
+        images: [
+          {
+            src: "/images/orbalt/ask.webp",
+            alt: "An amber bar across the top with a question from Frontend and an Answer button, above the orb, which has turned amber.",
+            width: 2010,
+            height: 1140,
+          },
+        ],
+      },
+      {
+        title: "Finding the name",
+        body: "It was called Switchyard until 24 December 2026, but other AI tools already used that name. Orbalt starts with the orb and is said like cobalt. The orb then became the O in the logo.",
+        images: [
+          {
+            src: "/images/orbalt/logo.webp",
+            alt: "The Orbalt logo in white on black, with a glowing ring as its first letter.",
+            width: 1600,
+            height: 900,
+          },
+        ],
+      },
+    ],
+  },
+  status: {
+    eyebrow: "where it stands",
+    heading: "Working, and still being tested",
+    body: "Orbalt runs on my computer at version 1.5.1. I'm using it for my own work to find out where it gets stuck before anyone else relies on it. It isn't public, and there is nothing to download yet.",
+    stackLabel: "Built with",
+    stack: ["Electron", "JavaScript", "WebGL", "xterm.js", "Ollama"],
+  },
+  cta: {
+    subject: "A product like Orbalt",
+    back: "All case studies",
+  },
+};
+
+/**
  * Tailrace case study (/case-studies/tailrace).
  * DRAFT: every fact is from the Tailrace project notes and the live concept
  * site (tailrace.vercel.app), 2026-12-22. Images and video are captures of
@@ -2368,17 +2598,17 @@ export const tessraStudy = {
 export const tailraceStudy = {
   draft: true,
   meta: {
-    title: "Tailrace: AI agent monitoring dashboard · Case study · Devarsh Kotak",
+    title: "Tailrace: SaaS dashboard for AI agents · Case study · Devarsh Kotak",
     description:
-      "A self-initiated dashboard concept: a sphere of particles shows which AI agent is failing, and leads to the exact step that broke. Designed and built in Next.js.",
+      "A dashboard concept for SaaS founders whose product runs on AI agents: what is failing, which step broke and what it costs. Designed and built in Next.js.",
   },
   crumb: "tailrace",
   crumbParent: "case-studies",
   title: "Tailrace",
   liveUrl: "https://tailrace.vercel.app/",
   hero: {
-    heading: "When an AI agent fails, it's hard to see why. So I made a dashboard that shows you.",
-    lead: "Tailrace is a monitoring dashboard for teams that run AI agents. It shows which agent is failing, the step that broke, and what it all costs.",
+    heading: "A dashboard for SaaS founders whose product runs on AI agents.",
+    lead: "When an agent fails, it's hard to see why. Tailrace shows you and your team which one is failing, the step that broke, and what it all costs.",
     liveCta: "Open the live site",
     video: {
       src: "/images/tailrace/tailrace.mp4",
@@ -2436,7 +2666,7 @@ export const tailraceStudy = {
     },
     {
       label: "Who it is for",
-      body: "The engineer on call who has to find the broken step, the agent's owner who wants to know if the last version made things worse, and the finance lead who needs one number for the month.",
+      body: "SaaS founders whose product depends on AI agents, and the people around them: the engineer on call who has to find the broken step, the agent's owner who wants to know if the last version made things worse, and the finance lead who needs one number for the month.",
     },
     {
       label: "What I made",
