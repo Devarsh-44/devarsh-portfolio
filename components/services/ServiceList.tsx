@@ -168,20 +168,19 @@ export function ServiceList({
                   </span>
                 </button>
 
-                {on && (
-                  <div className="pb-6 md:hidden">
-                    <ServiceSheet
-                      service={item}
-                      deliverablesLabel={deliverablesLabel}
-                      seenInLabel={seenInLabel}
-                      pageLinkLabel={pageLinkLabel}
-                      ctaLabel={ctaLabel}
-                      chatLabel={chatLabel}
-                      bookingHref={bookingHref}
-                      showTitle={false}
-                    />
-                  </div>
-                )}
+                {/* Always in the HTML, hidden when closed, so search engines find every service page link. */}
+                <div hidden={!on} className="pb-6 md:hidden">
+                  <ServiceSheet
+                    service={item}
+                    deliverablesLabel={deliverablesLabel}
+                    seenInLabel={seenInLabel}
+                    pageLinkLabel={pageLinkLabel}
+                    ctaLabel={ctaLabel}
+                    chatLabel={chatLabel}
+                    bookingHref={bookingHref}
+                    showTitle={false}
+                  />
+                </div>
               </div>
             </RevealItem>
           );

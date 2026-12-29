@@ -21,6 +21,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: `${studio.name} · ${studio.descriptor} · ${studio.status}`,
   description: studio.summary,
+  alternates: { canonical: "/rcintel" },
   icons: {
     icon: "/rcintel/rcintel-badge-32px.png",
     apple: "/rcintel/rcintel-badge-180px.png",
